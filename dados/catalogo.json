@@ -1700,5 +1700,105 @@
       },
       "obs": "Único painel da praça. É a referência de ativo para entrar na gestão dos LEDs."
     }
-  ]
+  ],
+  "ferramentas": [
+    {
+      "id": "portal-freio",
+      "nome": "Portal Freio",
+      "descricao": "Inscrições, provas e ranking da prova de freio.",
+      "url": "https://proprietario.net/",
+      "categoria": "Eventos",
+      "acesso": "publico"
+    },
+    {
+      "id": "crm-scc",
+      "nome": "CRM SCC",
+      "descricao": "Propostas, contratos, veiculação e faturamento.",
+      "url": "https://web-production-6c4e403c.up.railway.app/",
+      "categoria": "Comercial",
+      "acesso": "equipe"
+    },
+    {
+      "id": "radio-opec",
+      "nome": "Rádio SCC · OPEC",
+      "descricao": "Programação, OPEC, breaks e o ar da rádio.",
+      "url": "https://web-production-fa944ae2.up.railway.app/",
+      "categoria": "Rádio",
+      "acesso": "equipe"
+    },
+    {
+      "id": "escala",
+      "nome": "Escala da Rádio",
+      "descricao": "Escala de trabalho dos colaboradores da rádio.",
+      "url": "https://web-production-e878b533.up.railway.app/",
+      "categoria": "Rádio",
+      "acesso": "equipe"
+    },
+    {
+      "id": "estrategia",
+      "nome": "SCC Estratégia",
+      "descricao": "Planejamento estratégico, indicadores e farol.",
+      "url": "https://scc-estrategia-production.up.railway.app/",
+      "categoria": "Gestão",
+      "acesso": "gestao"
+    },
+    {
+      "id": "programador",
+      "nome": "Programador musical",
+      "descricao": "Montagem da grade musical por clock e programa.",
+      "url": "https://betokrk.github.io/programacao-musical/",
+      "categoria": "Rádio",
+      "acesso": "equipe"
+    },
+    {
+      "id": "programas-ia",
+      "nome": "Programas em IA",
+      "descricao": "Roteiro dos programas gerado a partir das notícias.",
+      "url": "https://betokrk.github.io/programas-em-ia/",
+      "categoria": "Rádio",
+      "acesso": "equipe"
+    },
+    {
+      "id": "radar-ditec",
+      "nome": "Radar DITEC",
+      "descricao": "Monitor de editais do PNCP por produto e região.",
+      "url": "https://radar-ditec-production.up.railway.app/",
+      "categoria": "DITEC",
+      "acesso": "equipe"
+    },
+    {
+      "id": "bi-noticias",
+      "nome": "BI do agente de notícias",
+      "descricao": "O que o agente publicou e o que está em rascunho.",
+      "url": "https://betokrk.github.io/bi-agente-noticias/",
+      "categoria": "Conteúdo",
+      "acesso": "gestao"
+    },
+    {
+      "id": "cavalo",
+      "nome": "Cavalo Crioulo",
+      "descricao": "Consulta de animais, eventos e notícias da ABCCC.",
+      "url": "https://betokrk.github.io/cavalo-crioulo-app-pages/",
+      "categoria": "Eventos",
+      "acesso": "publico"
+    },
+    {
+      "id": "sede-3d",
+      "nome": "Sede digital 3D",
+      "descricao": "A maquete navegável dos ambientes e agentes.",
+      "url": "https://sede-scc-3d-production.up.railway.app/",
+      "categoria": "Gestão",
+      "acesso": "equipe"
+    }
+  ],
+  "pessoa": {
+    "arte": {
+      "x": 1425,
+      "y": 658,
+      "largura": 153,
+      "altura": 200
+    },
+    "titulo": "Ferramentas do utilizador",
+    "texto": "As ferramentas que a equipe usa no dia a dia. A pessoa da praça abre esta lista."
+  }
 }

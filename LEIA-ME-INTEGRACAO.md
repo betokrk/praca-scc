@@ -9,6 +9,7 @@
 | `/praca/interior/` | as três sedes em Three.js, com alas por unidade e as fichas |
 | `/app/` | **a aplicação anterior, preservada** — mapa de dados completo, editor, busca |
 | `/dados/catalogo.json` | o catálogo real: 3 sedes, 22 ambientes, 22 agentes, 24 fluxos, 1 painel |
+| `/admin` | **área de administração**: login, edição de ambientes, painel, sistemas, agentes, fluxos e identidade |
 
 ## O que eu mudei no pacote (e o que não mudei)
 
@@ -76,3 +77,20 @@ Sem dependências além do Python. O `praca/` funciona sozinho em qualquer servi
 - 1920×1080, 1366×768 e 390×844: abertura com `praca.png` e proporção 1671/941, **4 alvos**, catálogo carregado, 22 ambientes, sede em iframe, 16/16 salas da Holding casadas, **LED 01**, tour de **4 paradas** com encerramento, 3D com **1 painel** ligando no portable sem WebGL, `/app/` respondendo, sem transbordo e sem erro de rede.
 - Regra do 2º piso medida no navegador: 50% / 50%.
 - Nevasca e Gralha: 3 salas cada, todas com ID real e sistema real, títulos próprios.
+
+## Arte com o painel à esquerda e a pessoa (21/12)
+
+Duas ordens dele: o painel de LED **mais à esquerda** e **uma pessoa com celular e rádio à direita**.
+
+- Método: recortei só a faixa horizontal do piso `(0,590)–(1671,860)`, mandei editar essa faixa e recomponha na arte. Todo o resto é pixel original.
+- Painel novo: `(408,650)` · 197 × 113 — medido por borda na imagem, não estimado. `pads=[[408,650,197,113]]`; na maquete, X=−8,9 · Z=19,22 (à esquerda do arco).
+- Pessoa: homem de costas, jaqueta escura, fones de ouvido, celular na mão e rádio portátil na cintura, à direita, junto ao arco do SCC. Não é clicável e não interfere em nenhum alvo.
+
+## Área de administração (`/admin`)
+
+- **Login conferido no SERVIDOR** (PBKDF2-SHA256, 120 mil iterações; cookie `HttpOnly` assinado com HMAC; sessão de 8 h). Nenhuma checagem de permissão acontece só no navegador.
+- **Senha inicial `scc2026`**, trocável em "Trocar senha" (derruba as sessões antigas). A tela avisa enquanto a senha inicial estiver em uso. Pode ser definida no deploy por `ADMIN_USUARIO` / `ADMIN_SENHA`.
+- **7 abas**: Resumo · Ambientes · Painel de LED · Sistemas · Agentes · Fluxos · Sedes e identidade. Salva em `/api/admin/catalogo` (PUT) e a praça passa a ler o que foi salvo.
+- **Validação no servidor**: recusa catálogo sem as chaves que a tela consome, recusa ID repetido ou vazio, grava em arquivo temporário e troca por `os.replace` (nunca deixa o catálogo pela metade).
+- **Persistência**: o catálogo vive em `DADOS` (`/app/dados` quando existe volume). A semente fica em `semente/catalogo.json`, **fora** do volume, e só é copiada na primeira subida — o que for editado nunca é sobrescrito.
+- **Testado em produção só em leitura**: 7 abas renderizam, a ficha real de TI abre com unidade Tecnologia, e a API responde 401 sem sessão (GET e PUT). Nada foi gravado na base real.

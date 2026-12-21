@@ -49,6 +49,28 @@ def garantir_dados():
         print('catálogo semeado em', CATALOGO, flush=True)
 
 
+def migrar(cat):
+    """Acrescenta ao catálogo gravado só as chaves que faltam, vindas da semente.
+
+    Nunca sobrescreve o que já foi editado na administração: se a chave existe,
+    fica como está. Assim uma versão nova do site não apaga o trabalho dele.
+    """
+    try:
+        with open(SEMENTE, encoding='utf-8') as f:
+            semente = json.load(f)
+    except Exception:
+        return cat, []
+    novas = []
+    for chave, valor in semente.items():
+        if chave not in cat:
+            cat[chave] = valor
+            novas.append(chave)
+    if novas:
+        gravar_catalogo(cat)
+        print('migração: acrescentadas', ', '.join(novas), flush=True)
+    return cat, novas
+
+
 def ler_catalogo():
     with open(CATALOGO, encoding='utf-8') as f:
         return json.load(f)
@@ -289,6 +311,12 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     garantir_dados()
+    try:
+        _, novas = migrar(ler_catalogo())
+        if novas:
+            print('catálogo migrado:', novas, flush=True)
+    except Exception as e:
+        print('migração não aplicada:', e, flush=True)
     conta = ler_conta()
     print(f'Praça SCC na porta {PORTA} · dados em {DADOS} · admin: {conta["usuario"]}', flush=True)
     ThreadingHTTPServer(('0.0.0.0', PORTA), Handler).serve_forever()

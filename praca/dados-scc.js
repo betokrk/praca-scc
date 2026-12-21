@@ -23,9 +23,11 @@ var SCCDadosMod = (() => {
   __export(ponte_praca_exports, {
     carregar: () => carregar,
     fala: () => fala,
+    ferramentas: () => ferramentas,
     fichaDaSala: () => fichaDaSala,
     fichaDoPainel: () => fichaDoPainel,
     indiceParaSede: () => indiceParaSede,
+    pessoa: () => pessoa,
     pronto: () => pronto,
     resumo: () => resumo,
     rotuloOrigem: () => rotuloOrigem,
@@ -148,6 +150,12 @@ var SCCDadosMod = (() => {
   }).catch(() => null);
   function rotuloOrigem(origem) {
     return origem === "proprio" ? "pr\xF3prio" : origem === "terceiro" ? "terceiro" : "a confirmar";
+  }
+  function ferramentas() {
+    return cat && cat.ferramentas || [];
+  }
+  function pessoa() {
+    return cat && cat.pessoa || null;
   }
   return __toCommonJS(ponte_praca_exports);
 })();

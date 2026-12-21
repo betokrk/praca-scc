@@ -163,6 +163,7 @@ const ABAS = [
   ['paineis', 'Painel de LED'],
   ['sistemas', 'Sistemas'],
   ['agentes', 'Agentes'],
+  ['ferramentas', 'Ferramentas'],
   ['fluxos', 'Fluxos'],
   ['identidade', 'Sedes e identidade'],
 ];
@@ -188,6 +189,7 @@ function pintar(aba) {
   if (aba === 'paineis') return paineis();
   if (aba === 'sistemas') return sistemas();
   if (aba === 'agentes') return agentes();
+  if (aba === 'ferramentas') return ferramentas();
   if (aba === 'fluxos') return fluxos();
   if (aba === 'identidade') return identidade();
 }
@@ -351,6 +353,71 @@ function agentes() {
   lista('Agentes de IA', 'agentes', ['nome', 'finalidade', 'gatilho', 'saida', 'limites', 'aprovacaoHumana'], () => {
     CAT.agentes.push({ id: 'ag-' + Date.now().toString(36), nome: 'Novo agente', salas: [], finalidade: '', gatilho: '', sistemasConsultados: [], saida: '', limites: '', aprovacaoHumana: '' });
   });
+}
+
+function ferramentas() {
+  if (!Array.isArray(CAT.ferramentas)) CAT.ferramentas = [];
+  if (!CAT.pessoa) CAT.pessoa = { arte: {}, titulo: 'Ferramentas do utilizador', texto: '' };
+  $('tela').innerHTML = `
+    <h1>Ferramentas do utilizador</h1>
+    <p class="dica">É esta a lista que abre quando alguém clica na pessoa da praça. Um cartão por ferramenta, com o endereço real.</p>
+    <div class="cartao">
+      <h3>Chamada da lista</h3>
+      <div class="campo"><label>Título</label><input id="pe_t" value="${esc(CAT.pessoa.titulo || '')}"></div>
+      <div class="campo"><label>Texto de abertura</label><textarea id="pe_x">${esc(CAT.pessoa.texto || '')}</textarea></div>
+      <button class="sec" id="pe_aplicar">Aplicar na chamada</button>
+    </div>
+    <table><tr><th>Nome</th><th>Categoria</th><th>Acesso</th><th>Endereço</th><th></th></tr>
+    ${CAT.ferramentas.map((f, i) => `<tr>
+      <td><b>${esc(f.nome)}</b><br><small style="color:#8fa7bd">${esc(f.descricao)}</small></td>
+      <td>${esc(f.categoria)}</td><td>${esc(f.acesso)}</td>
+      <td style="max-width:280px;word-break:break-all"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a></td>
+      <td><button class="sec" data-f="${i}">Editar</button></td></tr>`).join('')}
+    </table>
+    <button class="prim" id="novaF" style="margin-top:16px">Adicionar ferramenta</button>`;
+
+  $('pe_aplicar').onclick = () => {
+    CAT.pessoa.titulo = $('pe_t').value.trim();
+    CAT.pessoa.texto = $('pe_x').value.trim();
+    marcarSujo(true); ferramentas();
+  };
+  $('novaF').onclick = () => {
+    CAT.ferramentas.push({ id: 'fer-' + Date.now().toString(36), nome: 'Nova ferramenta', descricao: '', url: 'https://', categoria: 'Geral', acesso: 'equipe' });
+    marcarSujo(true); ferramentas();
+  };
+  $('tela').querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.f, f = CAT.ferramentas[i];
+    $('tela').innerHTML = `<h1>${esc(f.nome)} <span class="tag">${esc(f.id)}</span></h1>
+      <div class="campo"><label>Nome</label><input id="x_nome" value="${esc(f.nome)}"></div>
+      <div class="campo"><label>Descrição</label><input id="x_desc" value="${esc(f.descricao)}"></div>
+      <div class="campo"><label>Endereço (https://…)</label><input id="x_url" value="${esc(f.url)}"></div>
+      <div class="duas">
+        <div class="campo"><label>Categoria</label><input id="x_cat" value="${esc(f.categoria)}"></div>
+        <div class="campo"><label>Acesso</label>
+          <select id="x_ac">
+            <option value="publico"${f.acesso === 'publico' ? ' selected' : ''}>Aberto ao público</option>
+            <option value="equipe"${f.acesso === 'equipe' ? ' selected' : ''}>Equipe</option>
+            <option value="gestao"${f.acesso === 'gestao' ? ' selected' : ''}>Gestão</option>
+          </select></div>
+      </div>
+      <button class="prim" id="x_apl">Aplicar</button>
+      <button class="sec" id="x_volt">Voltar</button>
+      <button class="perigo" id="x_del" style="float:right">Remover</button>`;
+    $('x_apl').onclick = () => {
+      f.nome = $('x_nome').value.trim() || f.nome;
+      f.descricao = $('x_desc').value.trim();
+      f.url = $('x_url').value.trim();
+      f.categoria = $('x_cat').value.trim();
+      f.acesso = $('x_ac').value;
+      marcarSujo(true); ferramentas();
+    };
+    $('x_volt').onclick = ferramentas;
+    $('x_del').onclick = () => {
+      if (!confirm('Remover esta ferramenta da lista?')) return;
+      CAT.ferramentas.splice(i, 1);
+      marcarSujo(true); ferramentas();
+    };
+  }));
 }
 
 function fluxos() {
