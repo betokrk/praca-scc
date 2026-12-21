@@ -39,8 +39,11 @@ function abreFerramentas(){
   else{
     alvo.innerHTML=F.map(function(f){
       var rotulo={publico:'Aberto ao público',equipe:'Equipe',gestao:'Gestão'}[f.acesso]||f.acesso||'';
+      // não repetir quando a categoria e o acesso têm o mesmo nome
+      var igual=String(f.categoria||'').toLowerCase()===String(rotulo||'').toLowerCase();
+      var selo=igual?f.categoria:(f.categoria+' · '+rotulo);
       return '<a href="'+f.url+'" target="_blank" rel="noopener"><b>'+f.nome+'</b>'+
-             '<span>'+f.descricao+'</span><i>'+f.categoria+' · '+rotulo+'</i></a>';
+             '<span>'+f.descricao+'</span><i>'+selo+'</i></a>';
     }).join('');
   }
   say(F.length?('Aqui estão as '+F.length+' ferramentas que a equipe usa. Toque em uma para abrir.'):'Ainda não há ferramentas cadastradas.');
