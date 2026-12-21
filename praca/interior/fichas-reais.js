@@ -38,6 +38,11 @@
       if (novos.length) { links.length = 0; novos.forEach(function (l) { links.push(l); }); }
     }
     console.info('[Praca SCC] ' + achados + ' salas casadas com o catálogo real (' + sedeId + ')');
+    // sem WebGL, o cenário é a imagem de fundo: informa pelo nome da unidade
+    if (typeof R !== 'undefined' && R && R.flat) {
+      var el = document.getElementById('msg');
+      if (el) el.textContent = (sedeId === 'holding' ? 'Holding SCC' : (cat.sedes.filter(function (s) { return s.id === sedeId; })[0] || {}).nome || '') + ' · vista ilustrada · escolha a sala na lista';
+    }
     if (typeof go === 'function') go(-1);
   });
 })();
