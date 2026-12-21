@@ -5,10 +5,10 @@
 | caminho | o que é |
 |---|---|
 | `/` → `/praca/` | **a nova página inicial**: o pacote aprovado, servido sem alteração de composição |
-| `/praca/` | abertura ilustrada (`praca.png` 1671×941), 10 alvos, 7 LEDs, tour de 10 paradas, modo 3D (orbit + portable) |
+| `/praca/` | abertura ilustrada (`praca.png` 1671×941), 4 alvos (3 sedes + 1 painel), tour de 4 paradas, modo 3D (orbit + portable) |
 | `/praca/interior/` | as três sedes em Three.js, com alas por unidade e as fichas |
 | `/app/` | **a aplicação anterior, preservada** — mapa de dados completo, editor, busca |
-| `/dados/catalogo.json` | o catálogo real: 3 sedes, 22 ambientes, 22 agentes, 24 fluxos, 7 painéis |
+| `/dados/catalogo.json` | o catálogo real: 3 sedes, 22 ambientes, 22 agentes, 24 fluxos, 1 painel |
 
 ## O que eu mudei no pacote (e o que não mudei)
 
@@ -17,7 +17,7 @@ Não mexi em composição, arte, marcas, cores, ordem dos ambientes, alvos, rote
 Alterações, todas aditivas:
 
 1. `index.html` — **uma linha**: `<script src="dados-scc.js">` antes dos scripts existentes, e o favicon.
-2. `plaza.js` — apenas um bloco no fim que carrega o catálogo e expõe `window.SCCDados`.
+2. `plaza.js` — (a) a lista de alvos passa a ter **um** painel: `PAD_ATIVO=3`, o do centro do arco, e o tour tem 4 paradas; (b) os seis painéis restantes recebem uma tampa escura (`.led-off`) porque continuam desenhados na arte aprovada; (c) um bloco no fim carrega o catálogo e expõe `window.SCCDados`.
 3. `interior/index.html` — duas linhas: `dados-scc.js` e `fichas-reais.js`.
 4. `interior/fichas-reais.js` (novo) — casa cada sala com o catálogo **pelo ID de unidade e setor** e preenche software, agente e conexões com os dados reais.
 5. `dados-scc.js` (novo) — a ponte compilada de `src/ponte-praca.ts`.
@@ -42,9 +42,18 @@ Nenhum dado cruza de uma rádio para outra. As chaves são por unidade:
 - Nevasca: `nev-comercial` · `nev-producao` · `nev-estudio`
 - Gralha: `gra-comercial` · `gra-producao` · `gra-estudio`
 
+## Um painel de LED, como referência para a gestão
+
+Decisão dele em 21/12: **só um painel**, "como uma referência, para entrar na gestão dos LEDs".
+
+- O painel é o **LED 01**, no centro do arco (X=0, Z=19), com tela 7,05 × 3,55 — as medidas da especificação.
+- Os outros seis continuam desenhados na arte aprovada, mas **desligados**, sem clique. A arte não foi regerada.
+- A ficha do painel deixa de falar de campanha e passa a falar do ativo: identificação, localização, campanha autorizada, horários e comprovação.
+- Por onde entrar na gestão: `/app/` tem o mapa e o editor; o cadastro do LED ainda não existe e é o próximo passo.
+
 ## O que continua demonstrativo, e está marcado
 
-- **Campanhas e etapas dos LEDs**: o documento diz que são demonstrativas. O texto na ficha de cada painel avisa.
+- **Campanhas e etapas do LED**: o documento diz que são demonstrativas. A ficha do painel avisa ("estado de exemplo").
 - **Sistemas por sala**: vêm do catálogo real do projeto, mas o vínculo sala↔sistema ainda depende de inventário validado por você.
 - **Números de audiência, faturamento e audiência**: não existem. Nada foi inventado.
 
@@ -62,6 +71,6 @@ Sem dependências além do Python. O `praca/` funciona sozinho em qualquer servi
 
 ## Verificação executada
 
-- 47 checagens em 1920×1080, 1366×768 e 390×844: abertura com `praca.png` e proporção 1671/941, 10 alvos, catálogo carregado, 22 ambientes, sede em iframe, 16/16 salas da Holding casadas, LED 01, tour até LED 07 e encerramento, 3D ligando no portable sem WebGL, `/app/` respondendo, sem transbordo e sem erro de rede.
+- 1920×1080, 1366×768 e 390×844: abertura com `praca.png` e proporção 1671/941, **4 alvos**, catálogo carregado, 22 ambientes, sede em iframe, 16/16 salas da Holding casadas, **LED 01**, tour de **4 paradas** com encerramento, 3D com **1 painel** ligando no portable sem WebGL, `/app/` respondendo, sem transbordo e sem erro de rede.
 - Regra do 2º piso medida no navegador: 50% / 50%.
 - Nevasca e Gralha: 3 salas cada, todas com ID real e sistema real, títulos próprios.

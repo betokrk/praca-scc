@@ -1691,7 +1691,14 @@
         "Gestão dos LEDs",
         "ID, campanha, horário e comprovação"
       ],
-      "rodape": "estado de exemplo"
+      "rodape": "estado de exemplo",
+      "arte": {
+        "x": 741,
+        "y": 645,
+        "largura": 192,
+        "altura": 97
+      },
+      "obs": "Único painel da praça. É a referência de ativo para entrar na gestão dos LEDs."
     }
   ]
 }
