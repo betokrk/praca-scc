@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),art=$('art'),stage=$('stage'),panel=$('panel');
 // um único painel de LED na praça, medido na própria arte (x, y, largura, altura)
-const pads=[[741,645,192,97]];
+const pads=[[408,650,197,113]];
 const destinations=['Nevasca FM','Holding SCC','Gralha FM','Painel de LED 01'];
 const boxes=[[12,314,450,191],[483,16,706,478],[1210,314,450,191],...pads];
 const speech=['Na Nevasca FM, abra o Comercial, a Produção ou o Estúdio para conhecer os sistemas e agentes de cada equipe.','Na Holding, explore os quatro andares. No segundo, Tecnologia ocupa a metade esquerda e a DITEC, a metade direita.','Na Gralha FM, acompanhe o caminho de um briefing comercial até o roteiro que chega ao estúdio.'];

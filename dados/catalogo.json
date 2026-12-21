@@ -1678,8 +1678,8 @@
       "id": "led-01",
       "nome": "Painel de LED 01",
       "posicao": [
-        0,
-        19
+        -8.9,
+        19.22
       ],
       "giro": 0,
       "largura": 7.05,
@@ -1693,10 +1693,10 @@
       ],
       "rodape": "estado de exemplo",
       "arte": {
-        "x": 741,
-        "y": 645,
-        "largura": 192,
-        "altura": 97
+        "x": 408,
+        "y": 650,
+        "largura": 197,
+        "altura": 113
       },
       "obs": "Único painel da praça. É a referência de ativo para entrar na gestão dos LEDs."
     }

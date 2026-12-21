@@ -32,8 +32,8 @@ function init3d(){
  B(g,0,h+.87,d/2-.6,w*.77,1.58,1.4,dark);text(g,destinations[i].toUpperCase(),0,h+.82,d/2+.16,w*.68,1.5,'#'+c.toString(16));
  if(i!==1){C(g,0,h+2,-1,.13,4,.13,0x96abc9);C(g,0,h+4,-1,.27,.3,.27,0xff334a)}
  }
- // um único painel de LED, o ativo de referência, no centro do arco (X=0, Z=19)
- for(let i=0;i<pads.length;i++){let x=0,z=19,g=group(3,x,0,z);C(g,0,.15,0,2,.3,2,dark);C(g,0,1,0,.58,2,.58,dark);B(g,0,3.55,0,7.32,3.8,.42,dark);picture(g,pads[i],7.05,3.55,3.55,.23);text(g,'LED 01',0,1.31,.37,3,.6,'#ffffff')}
+ // um único painel de LED, à esquerda do arco (X=-8,9 · Z=19,22), como na arte
+ for(let i=0;i<pads.length;i++){let k=2,x=(k-3)*8.9,z=19+.22*(k-3)**2,g=group(k+3,x,0,z);C(g,0,.15,0,2,.3,2,dark);C(g,0,1,0,.58,2,.58,dark);B(g,0,3.55,0,7.32,3.8,.42,dark);picture(g,pads[i],7.05,3.55,3.55,.23);text(g,'LED 01',0,1.31,.37,3,.6,'#ffffff')}
  C(scene,0,.05,10,14,.08,14,dark);C(scene,0,.11,10,13.4,.06,13.4,cyan);C(scene,0,.16,10,13,.06,13,0x182f44);text(scene,'SCC',0,.22,10,8,4,'#eeeeff').rotation.x=-Math.PI/2;
  for(let s of [-1,1]){
  for(let i=0;i<6;i++){let x=s*(i<3?33:16+(i-3)*6),z=i<3?-9+10*i:-10,h=7+i%3*2;C(scene,x,h*.5,z,.42,h,.42,0x735345);for(let k=0;k<3;k++)mesh(scene,leaf,x,h+k,z,5-k,2.6,5-k,k%2?0x267065:0x194c47)}

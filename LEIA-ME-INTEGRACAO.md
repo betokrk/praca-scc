@@ -5,7 +5,7 @@
 | caminho | o que é |
 |---|---|
 | `/` → `/praca/` | **a nova página inicial**: o pacote aprovado, servido sem alteração de composição |
-| `/praca/` | abertura ilustrada (`praca.png` 1671×941), 4 alvos (3 sedes + 1 painel), tour de 4 paradas, modo 3D (orbit + portable) |
+| `/praca/` | abertura ilustrada (`praca.png` 1671×941, **um único painel de LED**), 4 alvos (3 sedes + 1 painel), tour de 4 paradas, modo 3D (orbit + portable) |
 | `/praca/interior/` | as três sedes em Three.js, com alas por unidade e as fichas |
 | `/app/` | **a aplicação anterior, preservada** — mapa de dados completo, editor, busca |
 | `/dados/catalogo.json` | o catálogo real: 3 sedes, 22 ambientes, 22 agentes, 24 fluxos, 1 painel |
@@ -46,9 +46,11 @@ Nenhum dado cruza de uma rádio para outra. As chaves são por unidade:
 
 Decisão dele em 21/12: **só um painel**, "como uma referência, para entrar na gestão dos LEDs".
 
-- O painel é o **LED 01**, no centro do arco (X=0, Z=19), com tela 7,05 × 3,55 — as medidas da especificação.
-- Os outros seis continuam desenhados na arte aprovada, mas **desligados**, sem clique. A arte não foi regerada.
+- Decisão dele em 21/12 (2ª ordem: "retira todos os outros LEDs"): **os seis painéis foram removidos da própria arte**, não apenas desligados. Sobrou o **LED 01**, no centro do arco (X=0, Z=19), com tela 7,05 × 3,55.
+- **Como a arte foi alterada sem ser regerada**: recortei a faixa horizontal dos painéis (0,596)–(1671,846) e mandei **só essa faixa** para edição, pedindo que o piso, os bancos, os vasos e a parede fossem reconstruídos. Depois recomponha a faixa na arte original com rampa de 12 px nas emendas. **Todo o resto da imagem é pixel original** — prédios, marcas, Holdy, disco SCC, céu, vegetação. Conferido: o `praca.png` servido em produção tem o mesmo `md5` do arquivo local (`ca309496…`).
+- **Por que não fiz localmente**: sem `cv2`/`torch` no Python 3.14 do sandbox, a difusão própria borrava a geometria do piso. A primeira tentativa com o modelo de imagem **redesenhou a arte inteira** (diferença média de 11,4 níveis fora dos painéis) e foi descartada.
 - A ficha do painel deixa de falar de campanha e passa a falar do ativo: identificação, localização, campanha autorizada, horários e comprovação.
+- A posição do alvo clicável é a posição real da tela na arte: `pads=[[741,645,192,97]]` em `plaza.js` (medida por borda na imagem) e `arte: {x:741, y:645, largura:192, altura:97}` no catálogo.
 - Por onde entrar na gestão: `/app/` tem o mapa e o editor; o cadastro do LED ainda não existe e é o próximo passo.
 
 ## O que continua demonstrativo, e está marcado

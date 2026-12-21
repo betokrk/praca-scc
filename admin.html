@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praça SCC · Administração</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08131f;color:#eaf3fb;font:15px system-ui,-apple-system,sans-serif}
+a{color:#65e4e1}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid #1d3247;background:#0b1a29;position:sticky;top:0;z-index:5}
+header b{font-size:17px;font-weight:600}
+header .fim{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit;background:#122539;border:1px solid #2a435b;border-radius:9px;padding:9px 13px}
+input,textarea{background:#0d1d2d;width:100%}
+textarea{resize:vertical;min-height:64px;font:13px ui-monospace,monospace;line-height:1.5}
+button{cursor:pointer;font-weight:600}
+button:hover,button:focus-visible{outline:2px solid #65e4e1;outline-offset:1px}
+button.prim{background:#65e4e1;color:#062028;border-color:transparent}
+button.perigo{background:#3a1620;border-color:#7a2c3f;color:#ffc9d4}
+button.sec{background:#16293d}
+.aviso{padding:10px 22px;background:#2a2110;color:#ffd98a;border-bottom:1px solid #4a3a16;font-size:13px;display:none}
+.aviso.on{display:block}
+main{display:grid;grid-template-columns:220px 1fr;min-height:calc(100dvh - 61px)}
+nav{border-right:1px solid #1d3247;padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:#0a1725}
+nav button{text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-weight:500}
+nav button.on{background:#1b3d4d;color:#9ff5ef}
+section{padding:22px 26px 96px;max-width:1100px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:1.4px;color:#79e5e1;margin:26px 0 10px}
+p.dica{color:#8fa7bd;font-size:13px;margin:0 0 16px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #1c3044;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8fa7bd}
+tr:hover td{background:#0e2033}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8fa7bd;margin-bottom:5px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.cartao{border:1px solid #21405a;border-radius:12px;padding:16px;margin-bottom:12px;background:#0d1e2e}
+.cartao h3{margin:0 0 12px;font-size:15px}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#173347;color:#8fe6e0;margin-left:6px}
+#login{max-width:380px;margin:11vh auto;padding:26px;border:1px solid #21405a;border-radius:14px;background:#0d1e2e}
+#login h1{font-size:19px;margin-bottom:18px}
+.erro{color:#ff9fb0;font-size:13px;margin-top:10px;min-height:18px}
+.ok{color:#8ff0c4}
+.rodape{position:fixed;bottom:0;left:220px;right:0;padding:10px 26px;background:#0b1a29e8;border-top:1px solid #1d3247;display:flex;gap:10px;align-items:center;backdrop-filter:blur(8px)}
+.rodape small{color:#8fa7bd;margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ main{grid-template-columns:1fr}
+ nav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid #1d3247}
+ section{padding:16px 16px 104px}
+ .rodape{left:0}
+ .duas,.tres{grid-template-columns:1fr}
+ header{padding:12px 14px}
+}
+</style>
+
+<div id="login">
+  <h1>Praça SCC · Administração</h1>
+  <div class="campo"><label for="u">Usuário</label><input id="u" autocomplete="username" value="admin"></div>
+  <div class="campo"><label for="s">Senha</label><input id="s" type="password" autocomplete="current-password"></div>
+  <button class="prim" id="entrar" style="width:100%">Entrar</button>
+  <div class="erro" id="erroLogin" role="alert"></div>
+  <p class="dica" style="margin-top:18px">O que você editar aqui aparece na praça no próximo carregamento. A permissão é conferida no servidor.</p>
+</div>
+
+<header hidden id="barra">
+  <b>Praça SCC · Administração</b>
+  <span class="tag" id="quem"></span>
+  <div class="fim">
+    <a href="/praca/" target="_blank" rel="noopener">Ver a praça ↗</a>
+    <button class="sec" id="senhaBtn">Trocar senha</button>
+    <button class="sec" id="sair">Sair</button>
+  </div>
+</header>
+<div class="aviso" id="aviso" role="status"></div>
+
+<main hidden id="conteudo">
+  <nav id="menu"></nav>
+  <section id="tela"></section>
+</main>
+
+<div class="rodape" hidden id="rodape">
+  <button class="prim" id="salvar">Salvar alterações</button>
+  <button class="sec" id="desfazer">Desfazer</button>
+  <button class="sec" id="baixar">Baixar JSON</button>
+  <small id="estado"></small>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let CAT = null;        // catálogo carregado
+let ORIGINAL = null;   // cópia para desfazer
+let abaAtual = 'resumo';
+let sujo = false;
+
+async function api(caminho, opcoes = {}) {
+  const r = await fetch(caminho, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opcoes });
+  const texto = await r.text();
+  let dados = null;
+  try { dados = texto ? JSON.parse(texto) : null; } catch (e) { dados = { erro: texto.slice(0, 200) }; }
+  return { status: r.status, dados };
+}
+
+// ------------------------------------------------------------------ login
+async function verificar() {
+  const { dados } = await api('/api/admin/sessao');
+  if (dados?.autenticado) { abrir(dados.usuario); return true; }
+  return false;
+}
+
+$('entrar').onclick = async () => {
+  $('erroLogin').textContent = '';
+  const { status, dados } = await api('/api/admin/entrar', { method: 'POST', body: JSON.stringify({ usuario: $('u').value.trim(), senha: $('s').value }) });
+  if (status === 200 && dados?.ok) {
+    if (!dados.trocada) $('aviso').textContent = 'Você ainda está com a senha inicial. Use "Trocar senha" para definir a sua.';
+    abrir(dados.usuario, !dados.trocada);
+  } else {
+    $('erroLogin').textContent = dados?.erro || 'não foi possível entrar';
+  }
+};
+$('s').onkeydown = (e) => { if (e.key === 'Enter') $('entrar').click(); };
+
+function abrir(usuario, mostrarAviso) {
+  $('login').hidden = true;
+  $('barra').hidden = false;
+  $('conteudo').hidden = false;
+  $('rodape').hidden = false;
+  $('quem').textContent = usuario;
+  if (mostrarAviso) {
+    $('aviso').textContent = 'Você está usando a senha inicial (scc2026). Troque em "Trocar senha" antes de liberar para a equipe.';
+    $('aviso').classList.add('on');
+  }
+  carregar();
+}
+
+$('sair').onclick = async () => { await api('/api/admin/sair', { method: 'POST' }); location.reload(); };
+
+$('senhaBtn').onclick = async () => {
+  const nova = prompt('Nova senha (mínimo 6 caracteres):');
+  if (!nova) return;
+  const { status, dados } = await api('/api/admin/senha', { method: 'POST', body: JSON.stringify({ senha: nova }) });
+  alert(status === 200 ? 'Senha trocada. As sessões antigas foram encerradas.' : (dados?.erro || 'não foi possível trocar'));
+  if (status === 200) location.reload();
+};
+
+// ------------------------------------------------------------------ carga
+async function carregar() {
+  const { status, dados } = await api('/api/admin/catalogo');
+  if (status === 401) { location.reload(); return; }
+  if (status !== 200) { $('estado').textContent = 'erro ao carregar o catálogo'; return; }
+  CAT = dados;
+  ORIGINAL = JSON.parse(JSON.stringify(dados));
+  $('estado').textContent = `${CAT.ambientes.length} ambientes · ${CAT.sistemas.length} sistemas · ${CAT.agentes.length} agentes · ${CAT.paineis.length} painel(is)`;
+  menu();
+  pintar(abaAtual);
+}
+
+const ABAS = [
+  ['resumo', 'Resumo'],
+  ['ambientes', 'Ambientes'],
+  ['paineis', 'Painel de LED'],
+  ['sistemas', 'Sistemas'],
+  ['agentes', 'Agentes'],
+  ['fluxos', 'Fluxos'],
+  ['identidade', 'Sedes e identidade'],
+];
+
+function menu() {
+  $('menu').innerHTML = '';
+  ABAS.forEach(([id, nome]) => {
+    const b = document.createElement('button');
+    b.textContent = nome;
+    b.className = id === abaAtual ? 'on' : '';
+    b.onclick = () => { abaAtual = id; menu(); pintar(id); };
+    $('menu').append(b);
+  });
+}
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sedeNome = (id) => (CAT.sedes.find((s) => s.id === id) || {}).nome || 'Holding SCC';
+
+function pintar(aba) {
+  marcarSujo(false);
+  if (aba === 'resumo') return resumo();
+  if (aba === 'ambientes') return ambientes();
+  if (aba === 'paineis') return paineis();
+  if (aba === 'sistemas') return sistemas();
+  if (aba === 'agentes') return agentes();
+  if (aba === 'fluxos') return fluxos();
+  if (aba === 'identidade') return identidade();
+}
+
+// ------------------------------------------------------------------ telas
+function resumo() {
+  const porSede = CAT.sedes.map((s) => [s.nome, CAT.ambientes.filter((a) => (a.sede ?? 'holding') === s.id).length]);
+  $('tela').innerHTML = `
+    <h1>Como está a praça hoje</h1>
+    <p class="dica">Tudo o que aparece na praça vem deste catálogo. Editar aqui não altera a arte, a composição nem a ordem dos ambientes.</p>
+    <div class="tres">
+      <div class="cartao"><h3>${CAT.ambientes.length}</h3><p class="dica" style="margin:0">ambientes internos</p></div>
+      <div class="cartao"><h3>${CAT.sistemas.length}</h3><p class="dica" style="margin:0">sistemas</p></div>
+      <div class="cartao"><h3>${CAT.agentes.length}</h3><p class="dica" style="margin:0">agentes de IA</p></div>
+    </div>
+    <h2>Ambientes por sede</h2>
+    <table><tr><th>Sede</th><th>Ambientes</th></tr>
+    ${porSede.map(([n, q]) => `<tr><td>${esc(n)}</td><td>${q}</td></tr>`).join('')}</table>
+    <h2>Pendências de cadastro</h2>
+    <table><tr><th>Item</th><th>Situação</th></tr>
+      <tr><td>Painel de LED</td><td>${CAT.paineis.length} ativo(s) — ${esc(CAT.paineis[0]?.obs || 'referência para a gestão dos LEDs')}</td></tr>
+      <tr><td>Sistema por sala</td><td>${CAT.ambientes.filter((a) => !a.sistemas.length).length} sala(s) sem sistema vinculado</td></tr>
+      <tr><td>Agente por sala</td><td>${CAT.ambientes.filter((a) => !a.agentes.length).length} sala(s) sem agente</td></tr>
+      <tr><td>Itens demonstrativos</td><td>Campanhas e roteiro continuam marcados como exemplo</td></tr>
+    </table>
+    <p class="dica" style="margin-top:18px">Atualizado em ${esc(CAT.atualizadoEm || '—')}.</p>`;
+}
+
+function ambientes() {
+  const ordem = CAT.ambientes.slice().sort((a, b) => b.piso - a.piso || a.posicao - b.posicao);
+  $('tela').innerHTML = `
+    <h1>Ambientes</h1>
+    <p class="dica">Cada sala ligada ao seu sistema e ao seu agente, pelo identificador. Nada é casado por nome.</p>
+    <table><tr><th>ID</th><th>Sede</th><th>Piso</th><th>Unidade</th><th>Nome</th><th>Responsável</th><th></th></tr>
+    ${ordem.map((a) => `<tr>
+      <td><code>${esc(a.id)}</code></td><td>${esc(sedeNome(a.sede ?? 'holding'))}</td><td>${a.piso}º</td>
+      <td>${esc(a.unidade)}</td><td><b>${esc(a.nome)}</b></td><td>${esc(a.responsavel)}</td>
+      <td><button class="sec" data-amb="${esc(a.id)}">Editar</button></td></tr>`).join('')}
+    </table>`;
+  $('tela').querySelectorAll('[data-amb]').forEach((b) => (b.onclick = () => editarAmbiente(b.dataset.amb)));
+}
+
+function editarAmbiente(id) {
+  const a = CAT.ambientes.find((x) => x.id === id);
+  if (!a) return;
+  $('tela').innerHTML = `
+    <h1>${esc(a.nome)} <span class="tag">${esc(a.id)}</span></h1>
+    <p class="dica">Identificador e posição não mudam aqui: o ID é o vínculo com a praça.</p>
+    <div class="duas">
+      <div class="campo"><label>Nome</label><input id="f_nome" value="${esc(a.nome)}"></div>
+      <div class="campo"><label>Unidade</label><input id="f_unidade" value="${esc(a.unidade)}"></div>
+    </div>
+    <div class="campo"><label>Finalidade</label><textarea id="f_finalidade">${esc(a.finalidade)}</textarea></div>
+    <div class="campo"><label>Responsável</label><input id="f_responsavel" value="${esc(a.responsavel)}"></div>
+    <div class="campo"><label>Destaque (opcional)</label><input id="f_destaque" value="${esc(a.destaque || '')}"></div>
+    <h2>Sistemas</h2>
+    <div class="campo"><label>Sistemas desta sala (um por linha, pelo ID)</label>
+      <textarea id="f_sistemas">${esc(a.sistemas.join('\n'))}</textarea></div>
+    <p class="dica">IDs disponíveis: ${CAT.sistemas.map((s) => esc(s.id)).join(' · ')}</p>
+    <h2>Agentes</h2>
+    <div class="campo"><label>Agentes desta sala (um por linha, pelo ID)</label>
+      <textarea id="f_agentes">${esc(a.agentes.join('\n'))}</textarea></div>
+    <p class="dica">IDs disponíveis: ${CAT.agentes.map((s) => esc(s.id)).join(' · ')}</p>
+    <div class="duas">
+      <div class="campo"><label>Entradas (uma por linha)</label><textarea id="f_entradas">${esc(a.entradas.join('\n'))}</textarea></div>
+      <div class="campo"><label>Saídas (uma por linha)</label><textarea id="f_saidas">${esc(a.saidas.join('\n'))}</textarea></div>
+    </div>
+    <div class="campo"><label>Destinos (um por linha)</label><textarea id="f_destinos">${esc(a.destinos.join('\n'))}</textarea></div>
+    <button class="prim" id="aplicar">Aplicar nesta sala</button>
+    <button class="sec" id="voltar">Voltar</button>`;
+  $('aplicar').onclick = () => {
+    const linhas = (v) => v.split('\n').map((x) => x.trim()).filter(Boolean);
+    a.nome = $('f_nome').value.trim() || a.nome;
+    a.unidade = $('f_unidade').value.trim();
+    a.finalidade = $('f_finalidade').value.trim();
+    a.responsavel = $('f_responsavel').value.trim();
+    a.destaque = $('f_destaque').value.trim();
+    a.sistemas = linhas($('f_sistemas').value);
+    a.agentes = linhas($('f_agentes').value);
+    a.entradas = linhas($('f_entradas').value);
+    a.saidas = linhas($('f_saidas').value);
+    a.destinos = linhas($('f_destinos').value);
+    marcarSujo(true);
+    ambientes();
+  };
+  $('voltar').onclick = ambientes;
+}
+
+function paineis() {
+  const p = CAT.paineis[0];
+  if (!p) { $('tela').innerHTML = '<h1>Painel de LED</h1><p class="dica">Nenhum painel cadastrado.</p>'; return; }
+  $('tela').innerHTML = `
+    <h1>${esc(p.nome)} <span class="tag">${esc(p.id)}</span></h1>
+    <p class="dica">Este é o ativo de referência da praça. O cadastro completo (campanha autorizada, horários e comprovação) entra aqui quando você validar o inventário.</p>
+    <div class="duas">
+      <div class="campo"><label>Nome do ativo</label><input id="p_nome" value="${esc(p.nome)}"></div>
+      <div class="campo"><label>Título na tela</label><input id="p_titulo" value="${esc(p.titulo || '')}"></div>
+    </div>
+    <div class="campo"><label>Linhas da tela (uma por linha)</label><textarea id="p_linhas">${esc((p.linhas || []).join('\n'))}</textarea></div>
+    <div class="campo"><label>Rodapé</label><input id="p_rodape" value="${esc(p.rodape || '')}"></div>
+    <div class="campo"><label>Observação interna</label><input id="p_obs" value="${esc(p.obs || '')}"></div>
+    <h2>Posição na maquete</h2>
+    <div class="tres">
+      <div class="campo"><label>X</label><input id="p_x" type="text" value="${esc(p.posicao?.[0])}"></div>
+      <div class="campo"><label>Z</label><input id="p_z" type="text" value="${esc(p.posicao?.[1])}"></div>
+      <div class="campo"><label>Cor</label><input id="p_cor" value="${esc(p.cor || '')}"></div>
+    </div>
+    <p class="dica">A posição na abertura ilustrada é a da arte e não é alterada por aqui: ${JSON.stringify(p.arte || {})}.</p>
+    <button class="prim" id="aplicarP">Aplicar no painel</button>`;
+  $('aplicarP').onclick = () => {
+    p.nome = $('p_nome').value.trim() || p.nome;
+    p.titulo = $('p_titulo').value.trim();
+    p.linhas = $('p_linhas').value.split('\n').map((x) => x.trim()).filter(Boolean);
+    p.rodape = $('p_rodape').value.trim();
+    p.obs = $('p_obs').value.trim();
+    p.posicao = [Number($('p_x').value.replace(',', '.')) || 0, Number($('p_z').value.replace(',', '.')) || 0];
+    p.cor = $('p_cor').value.trim();
+    marcarSujo(true);
+    paineis();
+  };
+}
+
+function lista(titulo, chave, campos, criar) {
+  const aviso = `um por linha: ${campos.join(' · ')}`;
+  $('tela').innerHTML = `
+    <h1>${titulo}</h1>
+    <p class="dica">${esc(aviso)}</p>
+    <table><tr><th>ID</th><th>Nome</th><th></th></tr>
+    ${CAT[chave].map((o) => `<tr><td><code>${esc(o.id)}</code></td><td>${esc(o.nome)}</td>
+      <td><button class="sec" data-id="${esc(o.id)}">Editar</button></td></tr>`).join('')}
+    </table>
+    <button class="prim" id="novo" style="margin-top:16px">Adicionar</button>`;
+  $('novo').onclick = () => { criar(); marcarSujo(true); lista(titulo, chave, campos, criar); };
+  $('tela').querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => editar(b.dataset.id)));
+  function editar(id) {
+    const o = CAT[chave].find((x) => x.id === id);
+    const corpo = campos.map((c) => `<div class="campo"><label>${esc(c)}</label>
+      <textarea id="c_${c}">${esc(Array.isArray(o[c]) ? o[c].join('\n') : (o[c] ?? ''))}</textarea></div>`).join('');
+    $('tela').innerHTML = `<h1>${esc(o.nome)} <span class="tag">${esc(o.id)}</span></h1>
+      <p class="dica">Campo em lista: um item por linha.</p>${corpo}
+      <button class="prim" id="apl">Aplicar</button> <button class="sec" id="volt">Voltar</button>`;
+    $('apl').onclick = () => {
+      campos.forEach((c) => {
+        const v = $('c_' + c).value;
+        o[c] = Array.isArray(o[c]) ? v.split('\n').map((x) => x.trim()).filter(Boolean) : v.trim();
+      });
+      marcarSujo(true);
+      lista(titulo, chave, campos, criar);
+    };
+    $('volt').onclick = () => lista(titulo, chave, campos, criar);
+  }
+}
+
+function sistemas() {
+  lista('Sistemas', 'sistemas', ['nome', 'origem', 'descricao', 'responsavel', 'status'], () => {
+    CAT.sistemas.push({ id: 'sis-' + Date.now().toString(36), nome: 'Novo sistema', origem: 'proprio', descricao: '', responsavel: '', status: 'em-uso', salas: [] });
+  });
+}
+
+function agentes() {
+  lista('Agentes de IA', 'agentes', ['nome', 'finalidade', 'gatilho', 'saida', 'limites', 'aprovacaoHumana'], () => {
+    CAT.agentes.push({ id: 'ag-' + Date.now().toString(36), nome: 'Novo agente', salas: [], finalidade: '', gatilho: '', sistemasConsultados: [], saida: '', limites: '', aprovacaoHumana: '' });
+  });
+}
+
+function fluxos() {
+  $('tela').innerHTML = `
+    <h1>Fluxos entre setores</h1>
+    <p class="dica">Cada fluxo liga duas salas por ID. É isso que a praça desenha nas conexões.</p>
+    <table><tr><th>Origem</th><th>Destino</th><th>Objeto</th><th></th></tr>
+    ${CAT.fluxos.map((f, i) => `<tr><td><code>${esc(f.origem)}</code></td><td><code>${esc(f.destino)}</code></td>
+      <td>${esc(f.objeto)}</td><td><button class="sec" data-i="${i}">Editar</button></td></tr>`).join('')}
+    </table>
+    <button class="prim" id="novoFluxo" style="margin-top:16px">Adicionar fluxo</button>`;
+  $('novoFluxo').onclick = () => {
+    CAT.fluxos.push({ id: 'fx-' + Date.now().toString(36), origem: CAT.ambientes[0].id, destino: CAT.ambientes[0].id, objeto: 'Novo fluxo', direcao: 'ida', frequencia: 'continuo', meio: 'sistema', validacao: '', tipo: 'operacional' });
+    marcarSujo(true); fluxos();
+  };
+  $('tela').querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
+    const f = CAT.fluxos[+b.dataset.i];
+    $('tela').innerHTML = `<h1>Fluxo <span class="tag">${esc(f.id)}</span></h1>
+      <div class="duas">
+        <div class="campo"><label>Origem (ID)</label><input id="f_o" value="${esc(f.origem)}"></div>
+        <div class="campo"><label>Destino (ID)</label><input id="f_d" value="${esc(f.destino)}"></div>
+      </div>
+      <div class="campo"><label>Objeto</label><input id="f_ob" value="${esc(f.objeto)}"></div>
+      <div class="campo"><label>Validação</label><input id="f_v" value="${esc(f.validacao || '')}"></div>
+      <button class="prim" id="apl">Aplicar</button> <button class="sec" id="volt">Voltar</button>`;
+    $('apl').onclick = () => {
+      f.origem = $('f_o').value.trim(); f.destino = $('f_d').value.trim();
+      f.objeto = $('f_ob').value.trim(); f.validacao = $('f_v').value.trim();
+      marcarSujo(true); fluxos();
+    };
+    $('volt').onclick = fluxos;
+  }));
+}
+
+function identidade() {
+  $('tela').innerHTML = `
+    <h1>Sedes e identidade</h1>
+    <p class="dica">Nome e cor de cada sede aparecem no letreiro e nos menus. A arte não é alterada.</p>
+    ${CAT.sedes.map((s, i) => `<div class="cartao">
+      <h3>${esc(s.nome)} <span class="tag">${esc(s.id)}</span></h3>
+      <div class="duas">
+        <div class="campo"><label>Nome</label><input id="s_nome_${i}" value="${esc(s.nome)}"></div>
+        <div class="campo"><label>Sigla</label><input id="s_sigla_${i}" value="${esc(s.sigla || '')}"></div>
+      </div>
+      <div class="duas">
+        <div class="campo"><label>Cor</label><input id="s_cor_${i}" value="${esc(s.cor)}"></div>
+        <div class="campo"><label>Tipo</label><input id="s_tipo_${i}" value="${esc(s.tipo || '')}"></div>
+      </div>
+      <button class="sec" data-s="${i}">Aplicar nesta sede</button>
+    </div>`).join('')}
+    <div class="cartao">
+      <h3>Aviso de demonstração</h3>
+      <div class="campo"><label>Texto que a praça mostra sobre conteúdo de exemplo</label>
+        <input id="i_aviso" value="${esc(CAT.avisoDemo || '')}"></div>
+      <button class="prim" id="aplAviso">Aplicar aviso</button>
+    </div>`;
+  $('tela').querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.s, s = CAT.sedes[i];
+    s.nome = $('s_nome_' + i).value.trim() || s.nome;
+    s.sigla = $('s_sigla_' + i).value.trim();
+    s.cor = $('s_cor_' + i).value.trim();
+    s.tipo = $('s_tipo_' + i).value.trim();
+    marcarSujo(true); identidade();
+  }));
+  $('aplAviso').onclick = () => { CAT.avisoDemo = $('i_aviso').value.trim(); marcarSujo(true); identidade(); };
+}
+
+// ------------------------------------------------------------------ salvar
+function marcarSujo(v) {
+  sujo = v;
+  $('salvar').disabled = !v;
+  $('desfazer').disabled = !v;
+  $('salvar').textContent = v ? 'Salvar alterações •' : 'Salvar alterações';
+}
+
+$('salvar').onclick = async () => {
+  const { status, dados } = await api('/api/admin/catalogo', { method: 'PUT', body: JSON.stringify(CAT) });
+  if (status === 200) {
+    ORIGINAL = JSON.parse(JSON.stringify(CAT));
+    marcarSujo(false);
+    $('estado').textContent = `salvo em ${dados.atualizadoEm} · ${dados.ambientes} ambientes · ${dados.paineis} painel(is)`;
+    $('aviso').textContent = 'Salvo. Recarregue a praça para ver.';
+    $('aviso').classList.add('on');
+  } else {
+    alert(dados?.erro || 'não foi possível salvar');
+  }
+};
+
+$('desfazer').onclick = () => {
+  if (!ORIGINAL) return;
+  CAT = JSON.parse(JSON.stringify(ORIGINAL));
+  marcarSujo(false);
+  pintar(abaAtual);
+};
+
+$('baixar').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(CAT, null, 2)], { type: 'application/json' }));
+  a.download = 'catalogo.json';
+  a.click();
+};
+
+verificar();
+</script>
+</html>
