@@ -22,7 +22,9 @@ from urllib.parse import unquote, urlparse
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 PORTA = int(os.environ.get('PORT', '8080'))
-SEMENTE = os.path.join(RAIZ, 'dados', 'catalogo.json')
+# a semente fica FORA do volume: se o volume for montado em /app/dados, copiar de
+# /app/dados para /app/dados seria o mesmo arquivo e falharia
+SEMENTE = os.path.join(RAIZ, 'semente', 'catalogo.json')
 
 # volume: /app/dados quando existir; senão a pasta do repositório
 DADOS = os.environ.get('DADOS') or ('/app/dados' if os.path.isdir('/app/dados') else os.path.join(RAIZ, 'dados'))
@@ -39,6 +41,10 @@ MIME = {'.js': 'text/javascript; charset=utf-8', '.json': 'application/json; cha
 def garantir_dados():
     """Semeia o volume na primeira subida. Nunca sobrescreve o que já foi editado."""
     if not os.path.exists(CATALOGO):
+        if os.path.abspath(SEMENTE) == os.path.abspath(CATALOGO):
+            print('semente e catálogo no mesmo caminho; nada a fazer', flush=True)
+            return
+        os.makedirs(os.path.dirname(CATALOGO), exist_ok=True)
         shutil.copyfile(SEMENTE, CATALOGO)
         print('catálogo semeado em', CATALOGO, flush=True)
 
