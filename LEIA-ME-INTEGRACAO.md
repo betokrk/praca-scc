@@ -1,0 +1,67 @@
+# Praça SCC — o que foi importado e o que foi preservado
+
+## O que está no ar
+
+| caminho | o que é |
+|---|---|
+| `/` → `/praca/` | **a nova página inicial**: o pacote aprovado, servido sem alteração de composição |
+| `/praca/` | abertura ilustrada (`praca.png` 1671×941), 10 alvos, 7 LEDs, tour de 10 paradas, modo 3D (orbit + portable) |
+| `/praca/interior/` | as três sedes em Three.js, com alas por unidade e as fichas |
+| `/app/` | **a aplicação anterior, preservada** — mapa de dados completo, editor, busca |
+| `/dados/catalogo.json` | o catálogo real: 3 sedes, 22 ambientes, 22 agentes, 24 fluxos, 7 painéis |
+
+## O que eu mudei no pacote (e o que não mudei)
+
+Não mexi em composição, arte, marcas, cores, ordem dos ambientes, alvos, roteiro, Holdy nem no texto aprovado.
+
+Alterações, todas aditivas:
+
+1. `index.html` — **uma linha**: `<script src="dados-scc.js">` antes dos scripts existentes, e o favicon.
+2. `plaza.js` — apenas um bloco no fim que carrega o catálogo e expõe `window.SCCDados`.
+3. `interior/index.html` — duas linhas: `dados-scc.js` e `fichas-reais.js`.
+4. `interior/fichas-reais.js` (novo) — casa cada sala com o catálogo **pelo ID de unidade e setor** e preenche software, agente e conexões com os dados reais.
+5. `dados-scc.js` (novo) — a ponte compilada de `src/ponte-praca.ts`.
+6. `favicon.svg` (novo).
+
+Conferi por `md5sum` que `praca.png`, `holdy.png`, `three.js`, `portable.js`, `orbit.js`, `interior/sede.js` e `interior/index.html` (esse último exceto as duas linhas de script) estão idênticos aos originais.
+
+## Regra do 2º piso — verificada na tela
+
+Medido no navegador, não no código:
+
+- Tecnologia: 3 setores (TI, Projetos regulatórios, Laboratório) nos centros **−10, −6, −2**
+- DITEC: 2 setores (Produto, Comercial) nos centros **3, 9**
+- Soma das larguras: **11,9 + 11,9 = 50% / 50%**, transição em X = 0
+- Nenhum letreiro DITEC sobre a área de Tecnologia (cada letreiro é gerado dentro da própria sala)
+
+## Mapa unidade → ID real
+
+Nenhum dado cruza de uma rádio para outra. As chaves são por unidade:
+
+- Holding: `terreo-recepcao` · `clube-comercial` · `clube-producao` · `clube-estudio` · `massa-estudio` · `massa-producao` · `massa-comercial` · `eng-ti` · `eng-regulatorio` · `eng-laboratorio` · `ditec-produto` · `ditec-comercial` · `corp-performance` · `corp-financeiro` · `corp-contabilidade` · `corp-rh`
+- Nevasca: `nev-comercial` · `nev-producao` · `nev-estudio`
+- Gralha: `gra-comercial` · `gra-producao` · `gra-estudio`
+
+## O que continua demonstrativo, e está marcado
+
+- **Campanhas e etapas dos LEDs**: o documento diz que são demonstrativas. O texto na ficha de cada painel avisa.
+- **Sistemas por sala**: vêm do catálogo real do projeto, mas o vínculo sala↔sistema ainda depende de inventário validado por você.
+- **Números de audiência, faturamento e audiência**: não existem. Nada foi inventado.
+
+## Próximo passo para o LED
+
+Cada painel já tem posição, tamanho e identificador (LED 01–07). Para ligar o ativo real falta o cadastro: ID do ativo, localização, campanha autorizada, horários e comprovação. Enquanto isso não existir, a ficha exibe `estado: exemplo`.
+
+## Rodar
+
+```bash
+PORT=8080 python3 server.py
+```
+
+Sem dependências além do Python. O `praca/` funciona sozinho em qualquer servidor estático (foi feito para isso), mas `/app/` e `/dados/` dependem do `server.py` ou de montar as três pastas na mesma raiz.
+
+## Verificação executada
+
+- 47 checagens em 1920×1080, 1366×768 e 390×844: abertura com `praca.png` e proporção 1671/941, 10 alvos, catálogo carregado, 22 ambientes, sede em iframe, 16/16 salas da Holding casadas, LED 01, tour até LED 07 e encerramento, 3D ligando no portable sem WebGL, `/app/` respondendo, sem transbordo e sem erro de rede.
+- Regra do 2º piso medida no navegador: 50% / 50%.
+- Nevasca e Gralha: 3 salas cada, todas com ID real e sistema real, títulos próprios.

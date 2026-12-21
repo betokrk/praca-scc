@@ -1,0 +1,1810 @@
+{
+  "versao": "1.0.0",
+  "atualizadoEm": "2026-12-20",
+  "avisoDemo": "Demonstração. Todos os vínculos, funções de agentes e integrações são ilustrativos e exigem validação interna.",
+  "pisos": [
+    {
+      "id": 3,
+      "nome": "3º piso",
+      "unidade": "Corporativo",
+      "cor": "#524b9b"
+    },
+    {
+      "id": 2,
+      "nome": "2º piso",
+      "unidade": "Engenharia e DITEC",
+      "cor": "#32649a"
+    },
+    {
+      "id": 1,
+      "nome": "1º piso",
+      "unidade": "Rádios Clube e Massa",
+      "cor": "#086adc"
+    },
+    {
+      "id": 0,
+      "nome": "Térreo",
+      "unidade": "Comunidade",
+      "cor": "#008984"
+    }
+  ],
+  "ambientes": [
+    {
+      "id": "terreo-recepcao",
+      "piso": 0,
+      "unidade": "Comunidade",
+      "nome": "Recepção e comunidade",
+      "posicao": 0,
+      "cor": "#008984",
+      "finalidade": "Porta de entrada do grupo: acolhe visitantes, ouve a comunidade e registra sugestões, demandas comerciais e pedidos de atendimento.",
+      "responsavel": "Recepção · Comunidade SCC",
+      "sistemas": [
+        "portal-atendimento"
+      ],
+      "agentes": [
+        "holdy"
+      ],
+      "entradas": [
+        "Sugestão de pauta",
+        "Demanda comercial",
+        "Pedido de atendimento"
+      ],
+      "saidas": [
+        "Sugestão classificada",
+        "Encaminhamento ao setor responsável"
+      ],
+      "destinos": [
+        "Clube Produção",
+        "Massa Produção"
+      ],
+      "destaque": "balcao",
+      "sede": "holding"
+    },
+    {
+      "id": "clube-comercial",
+      "piso": 1,
+      "unidade": "Clube",
+      "nome": "Clube · Comercial",
+      "posicao": 1,
+      "cor": "#086adc",
+      "finalidade": "Vende a grade da Clube e transforma campanha fechada em briefing para a produção.",
+      "responsavel": "Gerência comercial · Clube",
+      "sistemas": [
+        "publicist",
+        "crm-scc"
+      ],
+      "agentes": [
+        "assistente-comercial"
+      ],
+      "entradas": [
+        "Oportunidade",
+        "Campanha fechada"
+      ],
+      "saidas": [
+        "Proposta",
+        "Briefing de produção",
+        "Pedido de faturamento"
+      ],
+      "destinos": [
+        "Clube Produção",
+        "Financeiro"
+      ],
+      "destaque": "mesa-propostas",
+      "sede": "holding"
+    },
+    {
+      "id": "clube-producao",
+      "piso": 1,
+      "unidade": "Clube",
+      "nome": "Clube · Produção",
+      "posicao": 2,
+      "cor": "#086adc",
+      "finalidade": "Recebe sugestões e briefings, decide a pauta do dia e monta o roteiro que vai ao ar e ao digital.",
+      "responsavel": "Coordenação de jornalismo · Clube",
+      "sistemas": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "agentes": [
+        "curador-pautas"
+      ],
+      "entradas": [
+        "Sugestão de pauta",
+        "Briefing",
+        "Apuração"
+      ],
+      "saidas": [
+        "Pauta aprovada",
+        "Roteiro",
+        "Versão digital"
+      ],
+      "destinos": [
+        "Clube Estúdio",
+        "Massa Produção"
+      ],
+      "destaque": "pauta",
+      "sede": "holding"
+    },
+    {
+      "id": "clube-estudio",
+      "piso": 1,
+      "unidade": "Clube",
+      "nome": "Clube · Estúdio",
+      "posicao": 3,
+      "cor": "#086adc",
+      "finalidade": "Põe o programa no ar conferindo roteiro, blocos comerciais e horários antes do microfone abrir.",
+      "responsavel": "Operação de estúdio · Clube",
+      "sistemas": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "agentes": [
+        "assistente-estudio"
+      ],
+      "entradas": [
+        "Roteiro aprovado",
+        "Mapa de mídia"
+      ],
+      "saidas": [
+        "Programa no ar",
+        "Registro de veiculação"
+      ],
+      "destinos": [
+        "Financeiro"
+      ],
+      "destaque": "mesa-som",
+      "sede": "holding"
+    },
+    {
+      "id": "massa-estudio",
+      "piso": 1,
+      "unidade": "Massa",
+      "nome": "Massa · Estúdio",
+      "posicao": 4,
+      "cor": "#ff680e",
+      "finalidade": "Opera a Massa FM conferindo programação, blocos comerciais e chamadas.",
+      "responsavel": "Operação de estúdio · Massa",
+      "sistemas": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "agentes": [
+        "assistente-estudio-massa"
+      ],
+      "entradas": [
+        "Roteiro aprovado",
+        "Programação musical"
+      ],
+      "saidas": [
+        "Programa no ar",
+        "Registro de veiculação"
+      ],
+      "destinos": [
+        "Financeiro"
+      ],
+      "destaque": "mesa-som",
+      "sede": "holding"
+    },
+    {
+      "id": "massa-producao",
+      "piso": 1,
+      "unidade": "Massa",
+      "nome": "Massa · Produção",
+      "posicao": 5,
+      "cor": "#ff680e",
+      "finalidade": "Edita áudio e vídeo, corta os programas e distribui no digital e nas redes.",
+      "responsavel": "Coordenação digital · Massa",
+      "sistemas": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "agentes": [
+        "editor-digital"
+      ],
+      "entradas": [
+        "Pedido de ouvinte",
+        "Briefing",
+        "Programa gravado"
+      ],
+      "saidas": [
+        "Cortes",
+        "Posts",
+        "Roteiro aprovado"
+      ],
+      "destinos": [
+        "Massa Estúdio",
+        "Clube Produção"
+      ],
+      "destaque": "ilha-edicao",
+      "sede": "holding"
+    },
+    {
+      "id": "massa-comercial",
+      "piso": 1,
+      "unidade": "Massa",
+      "nome": "Massa · Comercial",
+      "posicao": 6,
+      "cor": "#ff680e",
+      "finalidade": "Prospecta e mantém a carteira da Massa, com proposta e pedido de faturamento.",
+      "responsavel": "Gerência comercial · Massa",
+      "sistemas": [
+        "publicist",
+        "crm-scc"
+      ],
+      "agentes": [
+        "assistente-comercial-massa"
+      ],
+      "entradas": [
+        "Oportunidade",
+        "Campanha fechada"
+      ],
+      "saidas": [
+        "Proposta",
+        "Briefing",
+        "Pedido de faturamento"
+      ],
+      "destinos": [
+        "Massa Produção",
+        "Financeiro"
+      ],
+      "destaque": "mesa-propostas",
+      "sede": "holding"
+    },
+    {
+      "id": "eng-ti",
+      "piso": 2,
+      "unidade": "Engenharia",
+      "nome": "Engenharia · TI",
+      "posicao": 1,
+      "cor": "#32649a",
+      "finalidade": "Mantém servidores, rede e sistemas no ar e triagem os chamados internos.",
+      "responsavel": "Coordenação de TI",
+      "sistemas": [
+        "central-chamados",
+        "monitor-break"
+      ],
+      "agentes": [
+        "triagem-ti"
+      ],
+      "entradas": [
+        "Chamado",
+        "Alerta de sistema"
+      ],
+      "saidas": [
+        "Chamado classificado",
+        "Requisição técnica"
+      ],
+      "destinos": [
+        "Laboratório"
+      ],
+      "destaque": "servidores",
+      "sede": "holding"
+    },
+    {
+      "id": "eng-regulatorio",
+      "piso": 2,
+      "unidade": "Engenharia",
+      "nome": "Engenharia · Projetos regulatórios",
+      "posicao": 2,
+      "cor": "#32649a",
+      "finalidade": "Controla outorgas, prazos e documentos obrigatórios das emissoras junto aos órgãos.",
+      "responsavel": "Coordenação regulatória",
+      "sistemas": [
+        "controle-outorgas"
+      ],
+      "agentes": [
+        "monitor-prazos"
+      ],
+      "entradas": [
+        "Vencimento de outorga",
+        "Exigência do órgão"
+      ],
+      "saidas": [
+        "Alerta de prazo",
+        "Requisito técnico"
+      ],
+      "destinos": [
+        "Laboratório"
+      ],
+      "destaque": "mapas-cobertura",
+      "sede": "holding"
+    },
+    {
+      "id": "eng-laboratorio",
+      "piso": 2,
+      "unidade": "Engenharia",
+      "nome": "Engenharia · Laboratório",
+      "posicao": 3,
+      "cor": "#32649a",
+      "finalidade": "Bancada de testes de transmissores, links e equipamentos; histórico de manutenção e laudos.",
+      "responsavel": "Chefia técnica",
+      "sistemas": [
+        "ordens-servico"
+      ],
+      "agentes": [
+        "assistente-tecnico"
+      ],
+      "entradas": [
+        "Chamado técnico",
+        "Equipamento em teste"
+      ],
+      "saidas": [
+        "Laudo de bancada",
+        "Teste de produto"
+      ],
+      "destinos": [
+        "DITEC Produto"
+      ],
+      "destaque": "bancada",
+      "sede": "holding"
+    },
+    {
+      "id": "ditec-produto",
+      "piso": 2,
+      "unidade": "DITEC",
+      "nome": "DITEC · Produto",
+      "posicao": 4,
+      "cor": "#008984",
+      "finalidade": "Transforma requisito de cliente em especificação de produto e ficha técnica.",
+      "responsavel": "Gerência de produto · DITEC",
+      "sistemas": [
+        "catalogo-tecnico",
+        "hub-intelligence"
+      ],
+      "agentes": [
+        "especialista-produto"
+      ],
+      "entradas": [
+        "Requisito de cliente",
+        "Teste de produto"
+      ],
+      "saidas": [
+        "Ficha técnica",
+        "Escopo de solução"
+      ],
+      "destinos": [
+        "DITEC Comercial"
+      ],
+      "destaque": "radiocomunicadores",
+      "sede": "holding"
+    },
+    {
+      "id": "ditec-comercial",
+      "piso": 2,
+      "unidade": "DITEC",
+      "nome": "DITEC · Comercial",
+      "posicao": 5,
+      "cor": "#008984",
+      "finalidade": "Leva a solução ao cliente e fecha contrato a partir da ficha técnica validada.",
+      "responsavel": "Gerência comercial · DITEC",
+      "sistemas": [
+        "crm-scc",
+        "radar-ditec"
+      ],
+      "agentes": [
+        "assistente-propostas"
+      ],
+      "entradas": [
+        "Ficha técnica",
+        "Edital mapeado"
+      ],
+      "saidas": [
+        "Proposta DITEC",
+        "Contrato"
+      ],
+      "destinos": [
+        "Financeiro"
+      ],
+      "destaque": "mesa-propostas",
+      "sede": "holding"
+    },
+    {
+      "id": "corp-performance",
+      "piso": 3,
+      "unidade": "Corporativo",
+      "nome": "Performance de resultados",
+      "posicao": 1,
+      "cor": "#524b9b",
+      "finalidade": "Consolida receita, margem e indicadores das empresas e sustenta a reunião mensal de resultado.",
+      "responsavel": "Diretoria de gestão",
+      "sistemas": [
+        "bi-resultados",
+        "scc-estrategia"
+      ],
+      "agentes": [
+        "analista-desempenho"
+      ],
+      "entradas": [
+        "Resultado mensal",
+        "Indicadores agregados"
+      ],
+      "saidas": [
+        "Painel de desvios",
+        "Relatório de fechamento"
+      ],
+      "destinos": [],
+      "destaque": "painel",
+      "sede": "holding"
+    },
+    {
+      "id": "corp-financeiro",
+      "piso": 3,
+      "unidade": "Corporativo",
+      "nome": "Financeiro",
+      "posicao": 2,
+      "cor": "#524b9b",
+      "finalidade": "Fatura, concilia e cobra. Recebe pedido de faturamento e contrato das unidades e emite lançamento.",
+      "responsavel": "Gerência financeira",
+      "sistemas": [
+        "protheus",
+        "crm-scc"
+      ],
+      "agentes": [
+        "assistente-financeiro"
+      ],
+      "entradas": [
+        "Pedido de faturamento",
+        "Contrato",
+        "Registro de veiculação"
+      ],
+      "saidas": [
+        "Fatura",
+        "Lançamento contábil"
+      ],
+      "destinos": [
+        "Contabilidade"
+      ],
+      "destaque": "conciliacao",
+      "sede": "holding"
+    },
+    {
+      "id": "corp-contabilidade",
+      "piso": 3,
+      "unidade": "Corporativo",
+      "nome": "Contabilidade",
+      "posicao": 3,
+      "cor": "#524b9b",
+      "finalidade": "Fecha o mês, confere documentos fiscais e entrega o resultado consolidado à performance.",
+      "responsavel": "Coordenação contábil",
+      "sistemas": [
+        "protheus"
+      ],
+      "agentes": [
+        "conferente-fiscal"
+      ],
+      "entradas": [
+        "Lançamento",
+        "Documento fiscal"
+      ],
+      "saidas": [
+        "Resultado mensal",
+        "Inconsistência apontada"
+      ],
+      "destinos": [
+        "Performance de resultados"
+      ],
+      "destaque": "fiscal",
+      "sede": "holding"
+    },
+    {
+      "id": "corp-rh",
+      "piso": 3,
+      "unidade": "Corporativo",
+      "nome": "Recursos Humanos",
+      "posicao": 4,
+      "cor": "#524b9b",
+      "finalidade": "Atende o colaborador, controla escala e alimenta indicadores de pessoas para a gestão.",
+      "responsavel": "Gerência de pessoas",
+      "sistemas": [
+        "portal-pessoas",
+        "escala-radio"
+      ],
+      "agentes": [
+        "assistente-rh"
+      ],
+      "entradas": [
+        "Solicitação do colaborador",
+        "Escala do mês"
+      ],
+      "saidas": [
+        "Indicadores agregados",
+        "Orientação registrada"
+      ],
+      "destinos": [
+        "Performance de resultados"
+      ],
+      "destaque": "atendimento",
+      "sede": "holding"
+    },
+    {
+      "id": "nev-comercial",
+      "sede": "nev",
+      "piso": 1,
+      "unidade": "Nevasca",
+      "nome": "Comercial",
+      "posicao": 1,
+      "cor": "#4aa3c7",
+      "finalidade": "Vende a grade da Nevasca FM e transforma campanha fechada em briefing para a produção.",
+      "responsavel": "Gerência comercial · Nevasca FM",
+      "sistemas": [
+        "publicist",
+        "crm-scc"
+      ],
+      "agentes": [
+        "assistente-comercial-nev"
+      ],
+      "entradas": [
+        "Oportunidade",
+        "Campanha fechada"
+      ],
+      "saidas": [
+        "Proposta",
+        "Briefing",
+        "Pedido de faturamento"
+      ],
+      "destinos": [
+        "Nevasca FM · Produção",
+        "Holding · Financeiro"
+      ],
+      "destaque": "mesa-propostas"
+    },
+    {
+      "id": "nev-producao",
+      "sede": "nev",
+      "piso": 1,
+      "unidade": "Nevasca",
+      "nome": "Produção",
+      "posicao": 2,
+      "cor": "#4aa3c7",
+      "finalidade": "Recebe sugestões e briefings, decide a pauta do dia e monta o roteiro que vai ao ar e ao digital.",
+      "responsavel": "Coordenação de jornalismo · Nevasca FM",
+      "sistemas": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "agentes": [
+        "curador-pautas-nev"
+      ],
+      "entradas": [
+        "Sugestão de pauta",
+        "Briefing",
+        "Apuração"
+      ],
+      "saidas": [
+        "Pauta aprovada",
+        "Roteiro",
+        "Versão digital"
+      ],
+      "destinos": [
+        "Nevasca FM · Estúdio"
+      ],
+      "destaque": "pauta"
+    },
+    {
+      "id": "nev-estudio",
+      "sede": "nev",
+      "piso": 1,
+      "unidade": "Nevasca",
+      "nome": "Estúdio",
+      "posicao": 3,
+      "cor": "#4aa3c7",
+      "finalidade": "Põe o programa no ar conferindo roteiro, blocos comerciais e horários.",
+      "responsavel": "Operação de estúdio · Nevasca FM",
+      "sistemas": [
+        "sysrad",
+        "radio-scc-opec",
+        "monitor-break"
+      ],
+      "agentes": [
+        "assistente-estudio-nev"
+      ],
+      "entradas": [
+        "Roteiro aprovado",
+        "Mapa de mídia"
+      ],
+      "saidas": [
+        "Programa no ar",
+        "Registro de veiculação"
+      ],
+      "destinos": [
+        "Holding · Financeiro"
+      ],
+      "destaque": "mesa-som"
+    },
+    {
+      "id": "gra-comercial",
+      "sede": "gra",
+      "piso": 1,
+      "unidade": "Gralha",
+      "nome": "Comercial",
+      "posicao": 1,
+      "cor": "#9b4dca",
+      "finalidade": "Vende a grade da Gralha FM e transforma campanha fechada em briefing para a produção.",
+      "responsavel": "Gerência comercial · Gralha FM",
+      "sistemas": [
+        "publicist",
+        "crm-scc"
+      ],
+      "agentes": [
+        "assistente-comercial-gra"
+      ],
+      "entradas": [
+        "Oportunidade",
+        "Campanha fechada"
+      ],
+      "saidas": [
+        "Proposta",
+        "Briefing",
+        "Pedido de faturamento"
+      ],
+      "destinos": [
+        "Gralha FM · Produção",
+        "Holding · Financeiro"
+      ],
+      "destaque": "mesa-propostas"
+    },
+    {
+      "id": "gra-producao",
+      "sede": "gra",
+      "piso": 1,
+      "unidade": "Gralha",
+      "nome": "Produção",
+      "posicao": 2,
+      "cor": "#9b4dca",
+      "finalidade": "Recebe sugestões e briefings, decide a pauta do dia e monta o roteiro que vai ao ar e ao digital.",
+      "responsavel": "Coordenação de jornalismo · Gralha FM",
+      "sistemas": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "agentes": [
+        "curador-pautas-gra"
+      ],
+      "entradas": [
+        "Sugestão de pauta",
+        "Briefing",
+        "Apuração"
+      ],
+      "saidas": [
+        "Pauta aprovada",
+        "Roteiro",
+        "Versão digital"
+      ],
+      "destinos": [
+        "Gralha FM · Estúdio"
+      ],
+      "destaque": "pauta"
+    },
+    {
+      "id": "gra-estudio",
+      "sede": "gra",
+      "piso": 1,
+      "unidade": "Gralha",
+      "nome": "Estúdio",
+      "posicao": 3,
+      "cor": "#9b4dca",
+      "finalidade": "Põe o programa no ar conferindo roteiro, blocos comerciais e horários.",
+      "responsavel": "Operação de estúdio · Gralha FM",
+      "sistemas": [
+        "sysrad",
+        "radio-scc-opec",
+        "monitor-break"
+      ],
+      "agentes": [
+        "assistente-estudio-gra"
+      ],
+      "entradas": [
+        "Roteiro aprovado",
+        "Mapa de mídia"
+      ],
+      "saidas": [
+        "Programa no ar",
+        "Registro de veiculação"
+      ],
+      "destinos": [
+        "Holding · Financeiro"
+      ],
+      "destaque": "mesa-som"
+    }
+  ],
+  "sistemas": [
+    {
+      "id": "portal-atendimento",
+      "nome": "Portal de atendimento",
+      "origem": "proprio",
+      "descricao": "Formulário e triagem de contato com a comunidade; registra sugestão, demanda comercial e pedido de atendimento.",
+      "responsavel": "Comunidade SCC",
+      "status": "em_uso",
+      "salas": [
+        "terreo-recepcao"
+      ],
+      "url": ""
+    },
+    {
+      "id": "publicist",
+      "nome": "Publicist",
+      "origem": "terceiro",
+      "descricao": "Sistema de gestão comercial das rádios: proposta, campanha, mapa de mídia e pedido de faturamento.",
+      "responsavel": "Comercial das emissoras",
+      "status": "em_uso",
+      "salas": [
+        "clube-comercial",
+        "massa-comercial"
+      ],
+      "url": ""
+    },
+    {
+      "id": "crm-scc",
+      "nome": "CRM SCC",
+      "origem": "proprio",
+      "descricao": "Jornada do executivo: proposta, alçada de desconto, gestão, OPEC e faturamento futuro.",
+      "responsavel": "Gestão SCC",
+      "status": "em_uso",
+      "salas": [
+        "clube-comercial",
+        "massa-comercial",
+        "ditec-comercial",
+        "corp-financeiro"
+      ],
+      "url": ""
+    },
+    {
+      "id": "pauta-cms",
+      "nome": "Pauta editorial e CMS",
+      "origem": "proprio",
+      "descricao": "Sugestão, apuração e publicação: monta o programa por blocos e gera a versão digital.",
+      "responsavel": "Jornalismo",
+      "status": "em_uso",
+      "salas": [
+        "clube-producao",
+        "massa-producao"
+      ],
+      "url": ""
+    },
+    {
+      "id": "programas-ia",
+      "nome": "Programas em IA",
+      "origem": "proprio",
+      "descricao": "Coleta e organiza notícias por bloco de programa, com edição do dia e texto reescrito.",
+      "responsavel": "Jornalismo",
+      "status": "em_uso",
+      "salas": [
+        "clube-producao",
+        "massa-producao"
+      ],
+      "url": ""
+    },
+    {
+      "id": "sysrad",
+      "nome": "Sysrad",
+      "origem": "terceiro",
+      "descricao": "Automação e playout do estúdio: grade, clocks e execução do que vai ao ar.",
+      "responsavel": "Operação de estúdio",
+      "status": "em_uso",
+      "salas": [
+        "clube-estudio",
+        "massa-estudio"
+      ],
+      "url": ""
+    },
+    {
+      "id": "radio-scc-opec",
+      "nome": "Sistema de Rádio SCC",
+      "origem": "proprio",
+      "descricao": "Contrato, peça, break e registro de veiculação; gera o arquivo ECAD do período.",
+      "responsavel": "Operação e OPEC",
+      "status": "em_uso",
+      "salas": [
+        "clube-estudio",
+        "massa-estudio"
+      ],
+      "url": ""
+    },
+    {
+      "id": "monitor-break",
+      "nome": "Monitor de break comercial",
+      "origem": "proprio",
+      "descricao": "Escuta o ar por faixa horária e comprova a veiculação do break.",
+      "responsavel": "TI e operação",
+      "status": "em_uso",
+      "salas": [
+        "eng-ti"
+      ],
+      "url": ""
+    },
+    {
+      "id": "central-chamados",
+      "nome": "Central de chamados",
+      "origem": "terceiro",
+      "descricao": "Registro e fila de incidentes de TI por setor e prioridade.",
+      "responsavel": "TI",
+      "status": "em_uso",
+      "salas": [
+        "eng-ti"
+      ],
+      "url": ""
+    },
+    {
+      "id": "controle-outorgas",
+      "nome": "Controle de outorgas",
+      "origem": "proprio",
+      "descricao": "Vencimentos, documentos e exigências regulatórias de cada emissora.",
+      "responsavel": "Regulatório",
+      "status": "piloto",
+      "salas": [
+        "eng-regulatorio"
+      ],
+      "url": ""
+    },
+    {
+      "id": "ordens-servico",
+      "nome": "Ordens de serviço",
+      "origem": "proprio",
+      "descricao": "Bancada, manutenção e laudo técnico por equipamento.",
+      "responsavel": "Engenharia",
+      "status": "piloto",
+      "salas": [
+        "eng-laboratorio"
+      ],
+      "url": ""
+    },
+    {
+      "id": "catalogo-tecnico",
+      "nome": "Catálogo técnico",
+      "origem": "proprio",
+      "descricao": "Soluções DITEC, requisitos de cliente e ficha técnica por produto.",
+      "responsavel": "Produto DITEC",
+      "status": "em_uso",
+      "salas": [
+        "ditec-produto"
+      ],
+      "url": ""
+    },
+    {
+      "id": "hub-intelligence",
+      "nome": "Hub SCC Serra Intelligence",
+      "origem": "proprio",
+      "descricao": "Vitrine navegável dos sistemas do grupo, com Holdy no centro.",
+      "responsavel": "Gestão SCC",
+      "status": "em_uso",
+      "salas": [
+        "ditec-produto"
+      ],
+      "url": ""
+    },
+    {
+      "id": "radar-ditec",
+      "nome": "Radar DITEC",
+      "origem": "proprio",
+      "descricao": "Varre o PNCP por estado e esfera, mede aderência e sinaliza recompra e concorrência.",
+      "responsavel": "Comercial DITEC",
+      "status": "em_uso",
+      "salas": [
+        "ditec-comercial"
+      ],
+      "url": ""
+    },
+    {
+      "id": "bi-resultados",
+      "nome": "BI de resultados",
+      "origem": "proprio",
+      "descricao": "Receita, margem e desvio por empresa no mês, com recorte por unidade.",
+      "responsavel": "Gestão SCC",
+      "status": "em_uso",
+      "salas": [
+        "corp-performance"
+      ],
+      "url": ""
+    },
+    {
+      "id": "scc-estrategia",
+      "nome": "SCC Estratégia",
+      "origem": "proprio",
+      "descricao": "Planejamento estratégico: pilares, indicadores, metas e acompanhamento mensal.",
+      "responsavel": "Gestão SCC",
+      "status": "em_uso",
+      "salas": [
+        "corp-performance"
+      ],
+      "url": ""
+    },
+    {
+      "id": "protheus",
+      "nome": "Protheus",
+      "origem": "terceiro",
+      "descricao": "ERP corporativo: financeiro, contábil e fiscal das empresas.",
+      "responsavel": "Financeiro e contabilidade",
+      "status": "em_uso",
+      "salas": [
+        "corp-financeiro",
+        "corp-contabilidade"
+      ],
+      "url": ""
+    },
+    {
+      "id": "portal-pessoas",
+      "nome": "Portal de pessoas",
+      "origem": "proprio",
+      "descricao": "Solicitações do colaborador, documentos e orientação interna.",
+      "responsavel": "RH",
+      "status": "em_uso",
+      "salas": [
+        "corp-rh"
+      ],
+      "url": ""
+    },
+    {
+      "id": "escala-radio",
+      "nome": "Escala da Rádio",
+      "origem": "proprio",
+      "descricao": "Monta a escala do mês por emissora: fim de semana do cadastro, folga sugerida, PDF por colaborador.",
+      "responsavel": "RH e operação",
+      "status": "em_uso",
+      "salas": [
+        "corp-rh"
+      ],
+      "url": ""
+    }
+  ],
+  "agentes": [
+    {
+      "id": "holdy",
+      "nome": "Holdy",
+      "salas": [
+        "terreo-recepcao"
+      ],
+      "finalidade": "Recebe o contato, identifica o assunto e sugere um destino na empresa.",
+      "gatilho": "Mensagem recebida no portal ou no balcão",
+      "sistemasConsultados": [
+        "portal-atendimento"
+      ],
+      "saida": "Sugestão classificada com setor de destino",
+      "limites": "Não promete prazo, não abre chamado sozinho e não trata dado pessoal sensível.",
+      "aprovacaoHumana": "Sempre antes do encaminhamento final."
+    },
+    {
+      "id": "assistente-comercial",
+      "nome": "Assistente comercial",
+      "salas": [
+        "clube-comercial"
+      ],
+      "finalidade": "Organiza propostas e encaminha campanhas para produção.",
+      "gatilho": "Nova oportunidade ou campanha fechada",
+      "sistemasConsultados": [
+        "publicist",
+        "crm-scc"
+      ],
+      "saida": "Resumo da proposta e briefing de produção",
+      "limites": "Não concede desconto acima do teto do programa e não altera contrato assinado.",
+      "aprovacaoHumana": "Executivo aprova desconto; gerência valida a proposta."
+    },
+    {
+      "id": "assistente-comercial-massa",
+      "nome": "Assistente comercial",
+      "salas": [
+        "massa-comercial"
+      ],
+      "finalidade": "Acompanha oportunidades e prepara propostas da Massa.",
+      "gatilho": "Nova oportunidade ou campanha fechada",
+      "sistemasConsultados": [
+        "publicist",
+        "crm-scc"
+      ],
+      "saida": "Resumo da proposta e briefing de produção",
+      "limites": "Mesma alçada de desconto da unidade; não envia proposta ao cliente.",
+      "aprovacaoHumana": "Gerência comercial valida antes do envio."
+    },
+    {
+      "id": "curador-pautas",
+      "nome": "Curador de pautas",
+      "salas": [
+        "clube-producao"
+      ],
+      "finalidade": "Transforma sugestões em pauta para o rádio e para o digital.",
+      "gatilho": "Sugestão recebida e apurada",
+      "sistemasConsultados": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "saida": "Pauta proposta com fonte e bloco sugerido",
+      "limites": "Não publica sem editor responsável; toda matéria precisa de fonte identificada.",
+      "aprovacaoHumana": "Editor de jornalismo aprova a pauta."
+    },
+    {
+      "id": "editor-digital",
+      "nome": "Editor digital",
+      "salas": [
+        "massa-producao"
+      ],
+      "finalidade": "Sugere cortes e posts a partir dos programas.",
+      "gatilho": "Programa gravado ou ao vivo encerrado",
+      "sistemasConsultados": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "saida": "Lista de cortes com minuto, tema e sugestão de texto",
+      "limites": "Não publica em rede social sem revisão e não usa material de outro dia como inédito.",
+      "aprovacaoHumana": "Coordenação digital revisa antes da publicação."
+    },
+    {
+      "id": "assistente-estudio",
+      "nome": "Assistente de estúdio",
+      "salas": [
+        "clube-estudio"
+      ],
+      "finalidade": "Confere o roteiro e sinaliza pendências antes de ir ao ar.",
+      "gatilho": "Roteiro carregado no estúdio",
+      "sistemasConsultados": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "saida": "Checklist de pendências do bloco",
+      "limites": "Não altera a grade nem insere comercial; só aponta.",
+      "aprovacaoHumana": "Operador confirma cada pendência."
+    },
+    {
+      "id": "assistente-estudio-massa",
+      "nome": "Assistente de estúdio",
+      "salas": [
+        "massa-estudio"
+      ],
+      "finalidade": "Confere a programação e os blocos comerciais da Massa.",
+      "gatilho": "Roteiro carregado no estúdio",
+      "sistemasConsultados": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "saida": "Checklist de pendências do bloco",
+      "limites": "Não altera a grade nem insere comercial; só aponta.",
+      "aprovacaoHumana": "Operador confirma cada pendência."
+    },
+    {
+      "id": "triagem-ti",
+      "nome": "Triagem de TI",
+      "salas": [
+        "eng-ti"
+      ],
+      "finalidade": "Classifica incidentes e sugere responsáveis.",
+      "gatilho": "Chamado aberto",
+      "sistemasConsultados": [
+        "central-chamados",
+        "monitor-break"
+      ],
+      "saida": "Categoria, prioridade e responsável sugerido",
+      "limites": "Não fecha chamado sem confirmação e não acessa dado de cliente.",
+      "aprovacaoHumana": "Coordenação de TI confirma a classificação."
+    },
+    {
+      "id": "monitor-prazos",
+      "nome": "Monitor de prazos",
+      "salas": [
+        "eng-regulatorio"
+      ],
+      "finalidade": "Alerta a equipe sobre vencimentos e documentos faltantes.",
+      "gatilho": "Prazo a menos de 90 dias",
+      "sistemasConsultados": [
+        "controle-outorgas"
+      ],
+      "saida": "Alerta com documento pendente e data-limite",
+      "limites": "Não protocola nada em órgão externo.",
+      "aprovacaoHumana": "Regulatório decide o protocolo."
+    },
+    {
+      "id": "assistente-tecnico",
+      "nome": "Assistente técnico",
+      "salas": [
+        "eng-laboratorio"
+      ],
+      "finalidade": "Cruza testes de bancada e histórico de manutenção.",
+      "gatilho": "Equipamento entra na bancada",
+      "sistemasConsultados": [
+        "ordens-servico"
+      ],
+      "saida": "Hipótese de causa e peças prováveis",
+      "limites": "Não dá laudo oficial; técnico assina.",
+      "aprovacaoHumana": "Chefia técnica valida o laudo."
+    },
+    {
+      "id": "especialista-produto",
+      "nome": "Especialista de produto",
+      "salas": [
+        "ditec-produto"
+      ],
+      "finalidade": "Relaciona requisitos de clientes com soluções disponíveis.",
+      "gatilho": "Requisito de cliente registrado",
+      "sistemasConsultados": [
+        "catalogo-tecnico",
+        "hub-intelligence"
+      ],
+      "saida": "Ficha técnica preliminar",
+      "limites": "Não promete prazo de entrega nem preço.",
+      "aprovacaoHumana": "Gerência de produto valida a ficha."
+    },
+    {
+      "id": "assistente-propostas",
+      "nome": "Assistente de propostas",
+      "salas": [
+        "ditec-comercial"
+      ],
+      "finalidade": "Prepara o escopo comercial para validação da equipe.",
+      "gatilho": "Ficha técnica validada ou edital mapeado",
+      "sistemasConsultados": [
+        "crm-scc",
+        "radar-ditec"
+      ],
+      "saida": "Escopo e minuta de proposta",
+      "limites": "Não envia ao cliente; não define preço final.",
+      "aprovacaoHumana": "Gerência comercial DITEC aprova e envia."
+    },
+    {
+      "id": "analista-desempenho",
+      "nome": "Analista de desempenho",
+      "salas": [
+        "corp-performance"
+      ],
+      "finalidade": "Resume desvios de receita e margem por empresa.",
+      "gatilho": "Fechamento mensal concluído",
+      "sistemasConsultados": [
+        "bi-resultados",
+        "scc-estrategia"
+      ],
+      "saida": "Resumo de desvios com causa provável",
+      "limites": "Não altera número no ERP; aponta a diferença.",
+      "aprovacaoHumana": "Diretoria valida antes da reunião de resultado."
+    },
+    {
+      "id": "assistente-financeiro",
+      "nome": "Assistente financeiro",
+      "salas": [
+        "corp-financeiro"
+      ],
+      "finalidade": "Sinaliza pendências de cobrança e conciliação.",
+      "gatilho": "Pedido de faturamento ou título em aberto",
+      "sistemasConsultados": [
+        "protheus",
+        "crm-scc"
+      ],
+      "saida": "Lista de pendências por cliente e contrato",
+      "limites": "Não emite nota nem baixa título sozinho.",
+      "aprovacaoHumana": "Financeiro confirma cada baixa."
+    },
+    {
+      "id": "conferente-fiscal",
+      "nome": "Conferente fiscal",
+      "salas": [
+        "corp-contabilidade"
+      ],
+      "finalidade": "Aponta inconsistências para revisão no fechamento.",
+      "gatilho": "Documento fiscal lançado",
+      "sistemasConsultados": [
+        "protheus"
+      ],
+      "saida": "Lista de inconsistências por documento",
+      "limites": "Não corrige lançamento; só aponta.",
+      "aprovacaoHumana": "Coordenação contábil revisa e corrige."
+    },
+    {
+      "id": "assistente-rh",
+      "nome": "Assistente de RH",
+      "salas": [
+        "corp-rh"
+      ],
+      "finalidade": "Orienta colaboradores sobre solicitações internas.",
+      "gatilho": "Solicitação no portal de pessoas",
+      "sistemasConsultados": [
+        "portal-pessoas",
+        "escala-radio"
+      ],
+      "saida": "Orientação e caminho da solicitação",
+      "limites": "Não acessa dado de saúde e não altera salário.",
+      "aprovacaoHumana": "RH confirma toda orientação registrada."
+    },
+    {
+      "id": "assistente-comercial-nev",
+      "nome": "Assistente comercial",
+      "salas": [
+        "nev-comercial"
+      ],
+      "finalidade": "Organiza propostas e briefings da Nevasca FM.",
+      "gatilho": "Nova oportunidade ou campanha fechada",
+      "sistemasConsultados": [
+        "publicist",
+        "crm-scc"
+      ],
+      "saida": "Resumo da proposta e briefing",
+      "limites": "Não concede desconto acima do teto do programa.",
+      "aprovacaoHumana": "Gerência comercial valida."
+    },
+    {
+      "id": "curador-pautas-nev",
+      "nome": "Curador de pautas",
+      "salas": [
+        "nev-producao"
+      ],
+      "finalidade": "Transforma sugestão em pauta para o rádio e para o digital.",
+      "gatilho": "Sugestão recebida",
+      "sistemasConsultados": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "saida": "Pauta proposta com fonte e bloco",
+      "limites": "Não publica sem editor responsável; toda matéria precisa de fonte.",
+      "aprovacaoHumana": "Editor de jornalismo aprova."
+    },
+    {
+      "id": "assistente-estudio-nev",
+      "nome": "Assistente de estúdio",
+      "salas": [
+        "nev-estudio"
+      ],
+      "finalidade": "Confere roteiro e blocos comerciais antes de ir ao ar.",
+      "gatilho": "Roteiro carregado",
+      "sistemasConsultados": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "saida": "Checklist de pendências",
+      "limites": "Não altera a grade nem insere comercial.",
+      "aprovacaoHumana": "Operador confirma cada pendência."
+    },
+    {
+      "id": "assistente-comercial-gra",
+      "nome": "Assistente comercial",
+      "salas": [
+        "gra-comercial"
+      ],
+      "finalidade": "Organiza propostas e briefings da Gralha FM.",
+      "gatilho": "Nova oportunidade ou campanha fechada",
+      "sistemasConsultados": [
+        "publicist",
+        "crm-scc"
+      ],
+      "saida": "Resumo da proposta e briefing",
+      "limites": "Não concede desconto acima do teto do programa.",
+      "aprovacaoHumana": "Gerência comercial valida."
+    },
+    {
+      "id": "curador-pautas-gra",
+      "nome": "Curador de pautas",
+      "salas": [
+        "gra-producao"
+      ],
+      "finalidade": "Transforma sugestão em pauta para o rádio e para o digital.",
+      "gatilho": "Sugestão recebida",
+      "sistemasConsultados": [
+        "pauta-cms",
+        "programas-ia"
+      ],
+      "saida": "Pauta proposta com fonte e bloco",
+      "limites": "Não publica sem editor responsável; toda matéria precisa de fonte.",
+      "aprovacaoHumana": "Editor de jornalismo aprova."
+    },
+    {
+      "id": "assistente-estudio-gra",
+      "nome": "Assistente de estúdio",
+      "salas": [
+        "gra-estudio"
+      ],
+      "finalidade": "Confere roteiro e blocos comerciais antes de ir ao ar.",
+      "gatilho": "Roteiro carregado",
+      "sistemasConsultados": [
+        "sysrad",
+        "radio-scc-opec"
+      ],
+      "saida": "Checklist de pendências",
+      "limites": "Não altera a grade nem insere comercial.",
+      "aprovacaoHumana": "Operador confirma cada pendência."
+    }
+  ],
+  "fluxos": [
+    {
+      "id": "f01",
+      "origem": "terreo-recepcao",
+      "destino": "clube-producao",
+      "objeto": "Sugestão de pauta",
+      "direcao": "Recepção → Clube Produção",
+      "frequencia": "Diária",
+      "meio": "Portal de atendimento → Pauta editorial",
+      "validacao": "Editor confirma antes de virar pauta",
+      "tipo": "manual"
+    },
+    {
+      "id": "f02",
+      "origem": "terreo-recepcao",
+      "destino": "massa-producao",
+      "objeto": "Pedido de ouvinte",
+      "direcao": "Recepção → Massa Produção",
+      "frequencia": "Diária",
+      "meio": "Portal de atendimento → Pauta editorial",
+      "validacao": "Coordenação digital confirma",
+      "tipo": "manual"
+    },
+    {
+      "id": "f03",
+      "origem": "clube-comercial",
+      "destino": "clube-producao",
+      "objeto": "Briefing",
+      "direcao": "Clube Comercial → Clube Produção",
+      "frequencia": "Por campanha",
+      "meio": "Publicist → Pauta editorial",
+      "validacao": "Produção aceita o briefing",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f04",
+      "origem": "clube-producao",
+      "destino": "clube-estudio",
+      "objeto": "Roteiro aprovado",
+      "direcao": "Clube Produção → Clube Estúdio",
+      "frequencia": "Diária",
+      "meio": "Pauta editorial → Sysrad",
+      "validacao": "Editor aprova; operador confere",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f05",
+      "origem": "massa-comercial",
+      "destino": "massa-producao",
+      "objeto": "Briefing",
+      "direcao": "Massa Comercial → Massa Produção",
+      "frequencia": "Por campanha",
+      "meio": "Publicist → Pauta editorial",
+      "validacao": "Produção aceita o briefing",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f06",
+      "origem": "massa-producao",
+      "destino": "massa-estudio",
+      "objeto": "Roteiro aprovado",
+      "direcao": "Massa Produção → Massa Estúdio",
+      "frequencia": "Diária",
+      "meio": "Pauta editorial → Sysrad",
+      "validacao": "Coordenação aprova; operador confere",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f07",
+      "origem": "clube-comercial",
+      "destino": "corp-financeiro",
+      "objeto": "Pedido de faturamento",
+      "direcao": "Clube Comercial → Financeiro",
+      "frequencia": "Mensal",
+      "meio": "Publicist → Protheus",
+      "validacao": "Financeiro confere contrato e veiculação",
+      "tipo": "manual"
+    },
+    {
+      "id": "f08",
+      "origem": "massa-comercial",
+      "destino": "corp-financeiro",
+      "objeto": "Pedido de faturamento",
+      "direcao": "Massa Comercial → Financeiro",
+      "frequencia": "Mensal",
+      "meio": "Publicist → Protheus",
+      "validacao": "Financeiro confere contrato e veiculação",
+      "tipo": "manual"
+    },
+    {
+      "id": "f09",
+      "origem": "eng-ti",
+      "destino": "eng-laboratorio",
+      "objeto": "Chamado técnico",
+      "direcao": "TI → Laboratório",
+      "frequencia": "Semanal",
+      "meio": "Central de chamados → Ordens de serviço",
+      "validacao": "Chefia técnica aceita o chamado",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f10",
+      "origem": "eng-regulatorio",
+      "destino": "eng-laboratorio",
+      "objeto": "Requisito técnico",
+      "direcao": "Regulatório → Laboratório",
+      "frequencia": "Por exigência",
+      "meio": "Controle de outorgas → Ordens de serviço",
+      "validacao": "Engenharia confirma o escopo do teste",
+      "tipo": "manual"
+    },
+    {
+      "id": "f11",
+      "origem": "eng-laboratorio",
+      "destino": "ditec-produto",
+      "objeto": "Teste de produto",
+      "direcao": "Laboratório → DITEC Produto",
+      "frequencia": "Por produto",
+      "meio": "Ordens de serviço → Catálogo técnico",
+      "validacao": "Produto valida o resultado do teste",
+      "tipo": "manual"
+    },
+    {
+      "id": "f12",
+      "origem": "ditec-produto",
+      "destino": "ditec-comercial",
+      "objeto": "Ficha técnica",
+      "direcao": "DITEC Produto → DITEC Comercial",
+      "frequencia": "Por proposta",
+      "meio": "Catálogo técnico → CRM DITEC",
+      "validacao": "Produto libera antes do envio",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f13",
+      "origem": "ditec-comercial",
+      "destino": "corp-financeiro",
+      "objeto": "Contrato",
+      "direcao": "DITEC Comercial → Financeiro",
+      "frequencia": "Por contrato",
+      "meio": "CRM DITEC → Protheus",
+      "validacao": "Financeiro confere condição de pagamento",
+      "tipo": "manual"
+    },
+    {
+      "id": "f14",
+      "origem": "corp-financeiro",
+      "destino": "corp-contabilidade",
+      "objeto": "Lançamentos",
+      "direcao": "Financeiro → Contabilidade",
+      "frequencia": "Mensal",
+      "meio": "Protheus (mesma base)",
+      "validacao": "Contabilidade revisa antes do fechamento",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f15",
+      "origem": "corp-contabilidade",
+      "destino": "corp-performance",
+      "objeto": "Resultado mensal",
+      "direcao": "Contabilidade → Performance",
+      "frequencia": "Mensal",
+      "meio": "Protheus → BI de resultados",
+      "validacao": "Diretoria valida o fechamento",
+      "tipo": "automatico"
+    },
+    {
+      "id": "f16",
+      "origem": "corp-rh",
+      "destino": "corp-performance",
+      "objeto": "Indicadores agregados",
+      "direcao": "RH → Performance",
+      "frequencia": "Mensal",
+      "meio": "Portal de pessoas → BI de resultados",
+      "validacao": "RH envia só agregado, nunca dado individual",
+      "tipo": "proposta"
+    },
+    {
+      "id": "nev2",
+      "origem": "nev-comercial",
+      "destino": "nev-producao",
+      "objeto": "Briefing",
+      "direcao": "Comercial → Produção Nevasca FM",
+      "frequencia": "Por campanha",
+      "meio": "Publicist → Pauta editorial",
+      "validacao": "Produção aceita o briefing",
+      "tipo": "automatico"
+    },
+    {
+      "id": "nev3",
+      "origem": "nev-producao",
+      "destino": "nev-estudio",
+      "objeto": "Roteiro aprovado",
+      "direcao": "Produção → Estúdio Nevasca FM",
+      "frequencia": "Diária",
+      "meio": "Pauta editorial → Sysrad",
+      "validacao": "Editor aprova; operador confere",
+      "tipo": "automatico"
+    },
+    {
+      "id": "nev4",
+      "origem": "nev-estudio",
+      "destino": "corp-financeiro",
+      "objeto": "Registro de veiculação",
+      "direcao": "Estúdio Nevasca FM → Financeiro da holding",
+      "frequencia": "Mensal",
+      "meio": "Sistema de Rádio → Protheus",
+      "validacao": "Financeiro confere veiculação e contrato",
+      "tipo": "automatico"
+    },
+    {
+      "id": "nev5",
+      "origem": "nev-comercial",
+      "destino": "corp-financeiro",
+      "objeto": "Pedido de faturamento",
+      "direcao": "Comercial Nevasca FM → Financeiro da holding",
+      "frequencia": "Mensal",
+      "meio": "Publicist → Protheus",
+      "validacao": "Financeiro confere antes de faturar",
+      "tipo": "manual"
+    },
+    {
+      "id": "gra2",
+      "origem": "gra-comercial",
+      "destino": "gra-producao",
+      "objeto": "Briefing",
+      "direcao": "Comercial → Produção Gralha FM",
+      "frequencia": "Por campanha",
+      "meio": "Publicist → Pauta editorial",
+      "validacao": "Produção aceita o briefing",
+      "tipo": "automatico"
+    },
+    {
+      "id": "gra3",
+      "origem": "gra-producao",
+      "destino": "gra-estudio",
+      "objeto": "Roteiro aprovado",
+      "direcao": "Produção → Estúdio Gralha FM",
+      "frequencia": "Diária",
+      "meio": "Pauta editorial → Sysrad",
+      "validacao": "Editor aprova; operador confere",
+      "tipo": "automatico"
+    },
+    {
+      "id": "gra4",
+      "origem": "gra-estudio",
+      "destino": "corp-financeiro",
+      "objeto": "Registro de veiculação",
+      "direcao": "Estúdio Gralha FM → Financeiro da holding",
+      "frequencia": "Mensal",
+      "meio": "Sistema de Rádio → Protheus",
+      "validacao": "Financeiro confere veiculação e contrato",
+      "tipo": "automatico"
+    },
+    {
+      "id": "gra5",
+      "origem": "gra-comercial",
+      "destino": "corp-financeiro",
+      "objeto": "Pedido de faturamento",
+      "direcao": "Comercial Gralha FM → Financeiro da holding",
+      "frequencia": "Mensal",
+      "meio": "Publicist → Protheus",
+      "validacao": "Financeiro confere antes de faturar",
+      "tipo": "manual"
+    }
+  ],
+  "tour": [
+    {
+      "id": "clube",
+      "nome": "Da sugestão ao ar",
+      "segundos": 45,
+      "passos": [
+        {
+          "ambiente": "terreo-recepcao",
+          "texto": "Um ouvinte sugere uma pauta na recepção. O Holdy identifica o assunto e encaminha ao jornalismo."
+        },
+        {
+          "ambiente": "clube-producao",
+          "texto": "O produtor da Clube revisa a sugestão. O curador de pautas propõe bloco e fonte; o editor aprova."
+        },
+        {
+          "ambiente": "clube-estudio",
+          "texto": "O roteiro aprovado chega ao estúdio. O assistente confere blocos e pendências antes do ar."
+        },
+        {
+          "ambiente": "massa-producao",
+          "texto": "O programa vira corte e post no digital. O editor digital sugere os trechos e a coordenação publica."
+        }
+      ]
+    },
+    {
+      "id": "ditec",
+      "nome": "Da proposta ao resultado",
+      "segundos": 45,
+      "passos": [
+        {
+          "ambiente": "ditec-comercial",
+          "texto": "A DITEC identifica uma oportunidade no Radar. O escopo nasce da ficha técnica validada pelo produto."
+        },
+        {
+          "ambiente": "corp-financeiro",
+          "texto": "Fechado o contrato, o Financeiro confere condição de pagamento e emite o faturamento."
+        },
+        {
+          "ambiente": "corp-contabilidade",
+          "texto": "Os lançamentos entram na mesma base do ERP. O conferente fiscal aponta inconsistência antes do fechamento."
+        },
+        {
+          "ambiente": "corp-performance",
+          "texto": "O resultado consolidado sobe para a performance e aparece na reunião mensal como desvio com causa."
+        }
+      ]
+    }
+  ],
+  "perfis": [
+    {
+      "id": "apresentacao",
+      "nome": "Apresentação",
+      "podeVer": [
+        "*"
+      ],
+      "ocultaCampos": [
+        "responsavel",
+        "indicadores",
+        "clientes"
+      ]
+    },
+    {
+      "id": "interno",
+      "nome": "Interno",
+      "podeVer": [
+        "*"
+      ],
+      "ocultaCampos": []
+    }
+  ],
+  "sedes": [
+    {
+      "id": "holding",
+      "nome": "Holding SCC",
+      "sigla": "SCC",
+      "tipo": "holding",
+      "cor": "#65e4e1",
+      "posicao": [
+        0,
+        -3
+      ],
+      "largura": 26,
+      "altura": 16
+    },
+    {
+      "id": "nev",
+      "nome": "Nevasca FM",
+      "sigla": "Nevasca",
+      "tipo": "radio",
+      "cor": "#4aa3c7",
+      "posicao": [
+        -23,
+        2
+      ],
+      "largura": 16,
+      "altura": 5.6
+    },
+    {
+      "id": "gra",
+      "nome": "Gralha FM",
+      "sigla": "Gralha",
+      "tipo": "radio",
+      "cor": "#9b4dca",
+      "posicao": [
+        23,
+        2
+      ],
+      "largura": 16,
+      "altura": 5.6
+    }
+  ],
+  "paineis": [
+    {
+      "id": "led-clube",
+      "nome": "Painel Clube",
+      "posicao": [
+        -26.700000000000003,
+        20.98
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#086adc",
+      "titulo": "CLUBE",
+      "linhas": [
+        "Programação ao vivo",
+        "Jornalismo e esporte",
+        "Ouvinte no comando"
+      ],
+      "rodape": "conteúdo de exemplo"
+    },
+    {
+      "id": "led-massa",
+      "nome": "Painel Massa",
+      "posicao": [
+        -17.8,
+        19.88
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#ff680e",
+      "titulo": "MASSA",
+      "linhas": [
+        "Só música boa",
+        "Promoção da semana",
+        "Estúdio aberto"
+      ],
+      "rodape": "conteúdo de exemplo"
+    },
+    {
+      "id": "led-nevasca",
+      "nome": "Painel Nevasca",
+      "posicao": [
+        -8.9,
+        19.22
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#4aa3c7",
+      "titulo": "NEVASCA",
+      "linhas": [
+        "A rádio da serra",
+        "Programa do amanhecer",
+        "Pedido de música"
+      ],
+      "rodape": "conteúdo de exemplo"
+    },
+    {
+      "id": "led-gralha",
+      "nome": "Painel Gralha",
+      "posicao": [
+        0.0,
+        19.0
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#9b4dca",
+      "titulo": "GRALHA",
+      "linhas": [
+        "Música e informação",
+        "Cobertura da região",
+        "Participe pelo WhatsApp"
+      ],
+      "rodape": "conteúdo de exemplo"
+    },
+    {
+      "id": "led-programas",
+      "nome": "Painel Programas em IA",
+      "posicao": [
+        8.9,
+        19.22
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#c24be0",
+      "titulo": "PROGRAMAS IA",
+      "linhas": [
+        "Pauta do dia montada",
+        "8 blocos por edição",
+        "Notícia com fonte"
+      ],
+      "rodape": "conteúdo de exemplo"
+    },
+    {
+      "id": "led-resultado",
+      "nome": "Painel Resultado",
+      "posicao": [
+        17.8,
+        19.88
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#524b9b",
+      "titulo": "RESULTADO",
+      "linhas": [
+        "Receita e margem por empresa",
+        "Reunião mensal",
+        "Meta × realizado"
+      ],
+      "rodape": "só dado autorizado e datado"
+    },
+    {
+      "id": "led-comunidade",
+      "nome": "Painel Comunidade",
+      "posicao": [
+        26.700000000000003,
+        20.98
+      ],
+      "giro": 0,
+      "largura": 7.05,
+      "altura": 3.55,
+      "cor": "#008984",
+      "titulo": "COMUNIDADE",
+      "linhas": [
+        "Sugestão de pauta · pedido de música",
+        "Demanda comercial · atendimento"
+      ],
+      "rodape": "formulário simulado nesta demonstração"
+    }
+  ]
+}
