@@ -1675,136 +1675,23 @@
   ],
   "paineis": [
     {
-      "id": "led-clube",
-      "nome": "Painel Clube",
+      "id": "led-01",
+      "nome": "Painel de LED 01",
       "posicao": [
-        -26.700000000000003,
-        20.98
+        0,
+        19
       ],
       "giro": 0,
       "largura": 7.05,
       "altura": 3.55,
-      "cor": "#086adc",
-      "titulo": "CLUBE",
+      "cor": "#65e4e1",
+      "titulo": "SCC",
       "linhas": [
-        "Programação ao vivo",
-        "Jornalismo e esporte",
-        "Ouvinte no comando"
+        "Painel de referência",
+        "Gestão dos LEDs",
+        "ID, campanha, horário e comprovação"
       ],
-      "rodape": "conteúdo de exemplo"
-    },
-    {
-      "id": "led-massa",
-      "nome": "Painel Massa",
-      "posicao": [
-        -17.8,
-        19.88
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#ff680e",
-      "titulo": "MASSA",
-      "linhas": [
-        "Só música boa",
-        "Promoção da semana",
-        "Estúdio aberto"
-      ],
-      "rodape": "conteúdo de exemplo"
-    },
-    {
-      "id": "led-nevasca",
-      "nome": "Painel Nevasca",
-      "posicao": [
-        -8.9,
-        19.22
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#4aa3c7",
-      "titulo": "NEVASCA",
-      "linhas": [
-        "A rádio da serra",
-        "Programa do amanhecer",
-        "Pedido de música"
-      ],
-      "rodape": "conteúdo de exemplo"
-    },
-    {
-      "id": "led-gralha",
-      "nome": "Painel Gralha",
-      "posicao": [
-        0.0,
-        19.0
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#9b4dca",
-      "titulo": "GRALHA",
-      "linhas": [
-        "Música e informação",
-        "Cobertura da região",
-        "Participe pelo WhatsApp"
-      ],
-      "rodape": "conteúdo de exemplo"
-    },
-    {
-      "id": "led-programas",
-      "nome": "Painel Programas em IA",
-      "posicao": [
-        8.9,
-        19.22
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#c24be0",
-      "titulo": "PROGRAMAS IA",
-      "linhas": [
-        "Pauta do dia montada",
-        "8 blocos por edição",
-        "Notícia com fonte"
-      ],
-      "rodape": "conteúdo de exemplo"
-    },
-    {
-      "id": "led-resultado",
-      "nome": "Painel Resultado",
-      "posicao": [
-        17.8,
-        19.88
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#524b9b",
-      "titulo": "RESULTADO",
-      "linhas": [
-        "Receita e margem por empresa",
-        "Reunião mensal",
-        "Meta × realizado"
-      ],
-      "rodape": "só dado autorizado e datado"
-    },
-    {
-      "id": "led-comunidade",
-      "nome": "Painel Comunidade",
-      "posicao": [
-        26.700000000000003,
-        20.98
-      ],
-      "giro": 0,
-      "largura": 7.05,
-      "altura": 3.55,
-      "cor": "#008984",
-      "titulo": "COMUNIDADE",
-      "linhas": [
-        "Sugestão de pauta · pedido de música",
-        "Demanda comercial · atendimento"
-      ],
-      "rodape": "formulário simulado nesta demonstração"
+      "rodape": "estado de exemplo"
     }
   ]
 }
